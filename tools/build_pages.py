@@ -11,7 +11,7 @@ done = []
 # COURSES
 # =====================================================================
 LEVELS = [
-    ('Beginner', 'AIDA 1 + AIDA 2', '2.5 days · pool + sea · no experience needed', '€420', '/courses/beginners'),
+    ('Beginner', 'AIDA 1 + AIDA 2', '2.5 days · pool + sea · online prep included', '€420', '/courses/beginners'),
     ('Intermediate', 'AIDA 3', '3 days · pool + sea · to ~30 m', '€460', '/courses/aida-3'),
     ('Advanced · Master', 'AIDA 4', '4 days · pool + sea · to ~40 m', '€575', '/courses/aida-4'),
     ('Instructor', 'AIDA Instructor', '10–21 days · max 3 candidates', '€1,500', '/courses/aida-instructor'),
@@ -21,6 +21,9 @@ def ladder():
         f'<a class="bf-level" href="{h}"><span class="bf-level-n">{i}</span><span class="bf-level-name">{n}</span>'
         f'<span class="bf-level-aida">{a}</span><span class="bf-level-meta">{m}</span><span class="bf-level-price">{p}</span>'
         f'<span class="bf-level-link">Course details →</span></a>' for i, (n, a, m, p, h) in enumerate(LEVELS, 1)) + '</div>'
+
+PREP_BEGINNER = '<section class="bf-sec bf-prep" id="prep"><div class="bf-wrap"><div class="bf-prep-card"><div><p class="bf-eyebrow">Included · worth €59</p><h2>Start preparing <em>the day you book.</em></h2><p class="bf-lead">Every Beginner course includes our online 7-Day Breath-Hold Course. Train at home, 20 minutes a day, and arrive in Barcelona already calm and ready for the water.</p><ul class="bf-check"><li>Breathing and relaxation, before you get wet</li><li>Your first calm breath-holds, safely on land</li><li>Dry equalisation practice for your ears</li><li>What to expect on your course, step by step</li></ul><a href="/breath-hold-course" class="bf-link">See the online course →</a></div><div class="bf-prep-badge"><b>7</b><span>days of online prep</span><small>Included with your Beginner course</small></div></div></div></section>'
+PREP_COURSES = '<section class="bf-sec bf-prep"><div class="bf-wrap"><div class="bf-prep-card"><div><p class="bf-eyebrow">New to freediving?</p><h2>Start at home. <em>Finish in the sea.</em></h2><p class="bf-lead">Our online 7-Day Breath-Hold Course prepares you for your first freediving course: breathing, relaxation, calm breath-holds and dry equalisation, 20 minutes a day. It comes free with the Beginner course, or on its own for €29, with €50 off your course when you finish.</p><div class="bf-actions"><a href="/breath-hold-course" class="bf-btn">See the online course</a></div></div><div class="bf-prep-badge"><b>€29</b><span>online course</span><small>Free with the Beginner course</small></div></div></div></section>'
 
 INCLUDED = ['All equipment', 'Small groups', 'AIDA certification', 'Pool + Mediterranean', 'Theory and course materials', 'English instruction']
 COURSE_FAQ = [
@@ -35,6 +38,7 @@ body = (hero('commx-21', 'Freediving courses · Barcelona', 'From beginner<br><e
              [btn('/book?for=beginners'), btn('#levels', 'Compare the levels', ghost=True)])
         + trust()
         + sec(heading('Courses', 'Choose your level', 'Each level is a full AIDA certification. AIDA 1 and AIDA 2 are always taught together as the Beginner course.') + ladder(), alt=True, sid='levels')
+        + PREP_COURSES
         + sec('<div class="bf-two">' + '<div>' + heading('Every course includes', 'Everything you need', 'Bring a swimsuit and a towel. We take care of the rest.') + '</div>'
               + '<div>' + checklist(INCLUDED) + '</div></div>')
         + sec(heading('Good to know', 'Course questions') + faq(COURSE_FAQ) + f'<p class="bf-more">{link("/faq", "All questions →")}</p>', alt=True, narrow=True)
@@ -47,7 +51,7 @@ COURSE_PAGES = {
     level='Beginner', aida='AIDA 1 + AIDA 2', price='€420', days='2.5 days', item='beginners', img='students-buoy-2', pos='center 45%',
     title='Your first freediving course', em='From first breath to open water.',
     lead='No experience needed. In 2.5 days you go from your first calm breath-hold in the pool to guided dives in the Mediterranean, and leave with two AIDA certificates.',
-    facts=['AIDA 1 + AIDA 2', '2.5 days', 'Pool + sea', '€420'],
+    facts=['AIDA 1 + AIDA 2', '2.5 days', 'Pool + sea', '€420', 'Online prep included'],
     learn=['Breathing and relaxation before every dive', 'Longer, calmer breath-holds in the pool', 'Equalisation: clear your ears comfortably as you go down',
            'Finning and technique that save oxygen', 'Safety, rescue and the buddy system', 'Calm, guided open-water dives around 20 m'],
     steps=[('Day 1 · AIDA 1 in the pool', 'Breathing, relaxation and your first calm breath-holds. You feel the dive reflex and learn how freedivers keep each other safe.'),
@@ -57,7 +61,9 @@ COURSE_PAGES = {
     faq=[('Do I need any experience?', 'No. This course is made for complete beginners. You only need to be comfortable in the water.'),
          ('Can I book AIDA 1 or AIDA 2 on its own?', 'No. AIDA 1 and AIDA 2 are always taught together as one course, so you learn in the right order: pool first, then the sea.'),
          ('How deep will I go?', 'The course works towards dives of around 20 m, always at your own pace and comfort.'),
-         ('Is equipment included?', 'Yes, all equipment is included in the course price.')],
+         ('Is equipment included?', 'Yes, all equipment is included in the course price.'),
+         ('What is the online preparation?', 'When your place is confirmed, you get our online 7-Day Breath-Hold Course (worth €59) for free. Twenty minutes a day at home: breathing, relaxation, calm breath-holds and dry equalisation, so you arrive ready for the water.'),
+         ('I already did the online course. Do I get a discount?', 'Yes. Finish all 7 days and you get a €50 code for this course, valid for 6 months. Add it in the booking form.')],
     next=('Intermediate', 'AIDA 3', '/courses/aida-3'),
     seo=('Beginner Freediving Course Barcelona | AIDA 1 + AIDA 2 · €420', 'Learn to freedive in Barcelona. The Beginner course combines AIDA 1 and AIDA 2: pool and Mediterranean open water, two certificates, all equipment included. €420.')),
  'courses/aida-3/index.html': dict(
@@ -121,9 +127,11 @@ for path, c in COURSE_PAGES.items():
     body += sec(photo_split(learn_html, c['learn_img'], ''))
     if c.get('steps'):
         body += sec(heading('How it works', 'Pool first. <em>Then the sea.</em>') + steps(c['steps']), alt=True)
+    if c['item'] == 'beginners':
+        body += PREP_BEGINNER
     body += sec('<div class="bf-two"><div>' + heading('The course', 'At a glance') + info([
         ('Price', c['price'] + ' · all equipment included'), ('Duration', c['days']), ('Where', 'Barcelona: pool and the Mediterranean'),
-        ('Group', 'Small groups' if c['item'] != 'instructor' else 'Max 3 candidates'), ('Requirement', c['requirement']), ('Instructor', 'Shebl, AIDA Instructor Trainer &amp; Judge')])
+        ('Group', 'Small groups' if c['item'] != 'instructor' else 'Max 3 candidates'), ('Requirement', c['requirement'])] + ([('Online prep', '7-Day Breath-Hold Course included (worth €59)')] if c['item'] == 'beginners' else []) + [('Instructor', 'Shebl, AIDA Instructor Trainer &amp; Judge')])
         + f'<div class="bf-actions" style="margin-top:1.5rem">{btn("/book?for=" + c["item"])}</div></div>'
         + '<div>' + heading('Good to know', 'Questions') + faq(c['faq']) + '</div></div>', alt=not c.get('steps'))
     body += sec(heading('Learn more', 'Related guides') + '<div class="bf-tcards bf-cols-3 bf-swipe">' + ''.join(
