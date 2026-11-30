@@ -1,55 +1,48 @@
 [build]
   publish = "."
 
-[[redirects]]
-  from = "/blog"
-  to = "/blog/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/blog/"
-  to = "/blog/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/blog/:slug"
-  to = "/blog/:slug/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/blog/:slug/"
-  to = "/blog/:slug/index.html"
-  status = 200
-
 # Method depth consolidated into the MDR blog article (301 for SEO)
+# Old domain -> new domain (keep freedivingbrain.com attached in Netlify as an alias)
+[[redirects]]
+  from = "https://freedivingbrain.com/*"
+  to = "https://barcelonafreedivers.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.freedivingbrain.com/*"
+  to = "https://barcelonafreedivers.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/method"
-  to = "/blog/mammalian-dive-response"
+  to = "/learn/mammalian-dive-response"
   status = 301
   force = true
 
 [[redirects]]
   from = "/method/"
-  to = "/blog/mammalian-dive-response"
+  to = "/learn/mammalian-dive-response"
   status = 301
   force = true
 
 [[redirects]]
   from = "/method.html"
-  to = "/blog/mammalian-dive-response"
+  to = "/learn/mammalian-dive-response"
   status = 301
   force = true
 
 # Tenerife trip discontinued
 [[redirects]]
   from = "/freediving-trips/tenerife"
-  to = "/expeditions"
+  to = "/trips"
   status = 301
   force = true
 
 [[redirects]]
   from = "/freediving-trips/tenerife/"
-  to = "/expeditions"
+  to = "/trips"
   status = 301
   force = true
 
@@ -86,25 +79,232 @@
 
 [[redirects]]
   from = "/blog/freediving-and-adhd"
-  to = "/blog"
+  to = "/learn"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/freediving-and-adhd/"
-  to = "/blog"
+  to = "/learn"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/freediving-and-ptsd"
-  to = "/blog"
+  to = "/learn"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/freediving-and-ptsd/"
-  to = "/blog"
+  to = "/learn"
+  status = 301
+  force = true
+
+# Step 3 site structure
+[[redirects]]
+  from = "/freediving-course-barcelona"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/freediving-course-barcelona/"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/packages"
+  to = "/courses"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/packages/"
+  to = "/courses"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/packages.html"
+  to = "/courses"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expeditions"
+  to = "/trips"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expeditions/"
+  to = "/trips"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expeditions.html"
+  to = "/trips"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/learn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/"
+  to = "/learn"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/learn/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/courses/aida-1"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/courses/aida-1/"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/pool"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/pool/"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/open-water"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/open-water/"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/corporate-team-building-barcelona"
+  to = "/team-building"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/corporate-team-building-barcelona/"
+  to = "/team-building"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/barcelona/freediving-community"
+  to = "/about#community"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/barcelona/freediving-community/"
+  to = "/about#community"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/apnea-barcelona"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/apnea-barcelona/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/curso-aida-1-barcelona"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/curso-aida-1-barcelona/"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/curso-aida-2-barcelona"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/curso-aida-2-barcelona/"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/entrenamiento-apnea-barcelona"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/entrenamiento-apnea-barcelona/"
+  to = "/training"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/es/*"
+  to = "/"
+  status = 301
+  force = true
+
+# Beginner course moved under Courses
+[[redirects]]
+  from = "/beginners-course"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/beginners-course/"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+# AIDA 2 is only sold inside the Beginner course
+[[redirects]]
+  from = "/courses/aida-2"
+  to = "/courses/beginners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/courses/aida-2/"
+  to = "/courses/beginners"
   status = 301
   force = true
 
