@@ -1,12 +1,12 @@
-/* Freediving Brain app service worker.
+/* Barcelona Freedivers app service worker.
    App shell: cache-first with background refresh. Images: cache on first view.
    Form posts (FormSubmit) are never cached; the app queues them itself when offline.
    Bump VERSION when you change app files so phones pick up the update. */
-var VERSION = 'fb-app-v1';
+var VERSION = 'bf-app-v2';
 var SHELL = ['./', './index.html', './app.css', './app.js', './data.js', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png',
-  '../hero-surface.webp', '../c2s-dry.webp', '../c2s-pool.webp', '../c2s-sea.webp',
-  '../course-1.webp', '../course-2.webp', '../course-3.webp', '../course-4.webp', '../course-5.webp'];
+  './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png', './icons/mark.png',
+  '../commx-21.webp', '../c2s-pool.webp', '../training-line.webp', '../c2s-sea.webp',
+  '../students-buoy-2.webp', '../commx-15.webp', '../instructor-students.webp', '../course-1.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
