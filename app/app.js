@@ -631,7 +631,7 @@
         '<section class="section"><div class="menu">' +
           m('../', '<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><circle cx="12" cy="12" r="9"/>', 'Website', 'barcelonafreedivers.com') +
           m('../learn/', '<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM18 19v2"/>', 'Learn', 'Equalisation, safety, breath-hold guides') +
-          m(B.instagram, '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>', 'Instagram', 'Follow our dives', true) +
+          m(B.instagram, '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>', 'Instagram', '@barcelona.freedivers', true) +
           '<button type="button" id="shareApp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Share the app<small>Send to a dive buddy</small></span>' + ICON.chev + '</button>' +
         '</div></section>' +
         '<section class="section"><div class="menu"><button type="button" id="resetProfile"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Clear my saved details<small>Name, email and phone used to prefill forms</small></span></button></div></section>' +
@@ -677,7 +677,7 @@
           '<a href="' + wa('Hi Barcelona Freedivers! ') + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.8A8 8 0 1 1 21 12z"/></svg><span>WhatsApp<small>' + B.whatsappPretty + '</small></span>' + ICON.chev + '</a>' +
           '<a href="tel:+' + B.whatsapp + '"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call<small>' + B.whatsappPretty + '</small></span>' + ICON.chev + '</a>' +
           '<a href="mailto:' + B.email + '"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email<small>' + B.email + '</small></span>' + ICON.chev + '</a>' +
-          '<a href="' + B.instagram + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span>Instagram<small>Follow our dives</small></span>' + ICON.chev + '</a>' +
+          '<a href="' + B.instagram + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span>Instagram<small>@barcelona.freedivers</small></span>' + ICON.chev + '</a>' +
         '</div>' +
         '<section class="section"><a class="btn btn-primary btn-block" href="#/enquire/contact">Send a question in the app</a></section>' +
         '<section class="section card card-pad"><h3>Where we dive</h3><p style="margin:0">Barcelona: pool sessions first, then open-water dives in the Mediterranean. Meeting points are sent with your confirmation.</p></section>'

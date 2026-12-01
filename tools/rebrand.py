@@ -37,7 +37,7 @@ FOOTER = ('<!-- BF:FOOTER -->\n<footer id="footer" class="bf-foot">\n  <div clas
           '<li><a href="/team-building">Teams</a></li><li><a href="/learn">Learn</a></li><li><a href="/faq">FAQ</a></li></ul></div>\n'
           '    <div><h4>Contact</h4><ul><li><a href="/book">Book now</a></li><li><a href="/about">About us</a></li><li><a href="/about/shebl">Shebl</a></li>'
           '<li><a href="https://wa.me/34603083325" target="_blank" rel="noopener">WhatsApp</a></li>'
-          '<li><a href="https://www.instagram.com/freediving_brain/" target="_blank" rel="noopener">Instagram</a></li>'
+          '<li><a href="https://www.instagram.com/barcelona.freedivers/" target="_blank" rel="noopener">Instagram</a></li>'
           '<li><a href="mailto:hello@freedivingbrain.com">Email us</a></li></ul></div>\n'
           '  </div>\n  <div class="bf-foot-bottom"><span>&copy; 2026 Barcelona Freedivers &middot; Barcelona, Spain</span>'
           '<span>AIDA freediving school</span></div>\n</footer>\n'

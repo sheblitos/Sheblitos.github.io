@@ -88,7 +88,7 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     t = t.replace('</head>', '<!-- BF:SEO -->\n' + '\n'.join(block) + '\n<!-- /BF:SEO -->\n</head>', 1)
     # school data: link to Instagram
     if f == 'index.html' and '"sameAs"' not in t:
-        t = t.replace('"telephone": "+34603083325",', '"telephone": "+34603083325", "sameAs": ["https://www.instagram.com/freediving_brain/"],', 1)
+        t = t.replace('"telephone": "+34603083325",', '"telephone": "+34603083325", "sameAs": ["https://www.instagram.com/barcelona.freedivers/"],', 1)
     if t != o:
         open(f, 'w', encoding='utf-8').write(t); changed += 1
 print(changed, 'pages updated')

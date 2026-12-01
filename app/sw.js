@@ -2,7 +2,7 @@
    App shell: cache-first with background refresh. Images: cache on first view.
    Form posts (FormSubmit) are never cached; the app queues them itself when offline.
    Bump VERSION when you change app files so phones pick up the update. */
-var VERSION = 'bf-app-v2';
+var VERSION = 'bf-app-v3';
 var SHELL = ['./', './index.html', './app.css', './app.js', './data.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-64.png', './icons/mark.png',
   '../commx-21.webp', '../c2s-pool.webp', '../training-line.webp', '../c2s-sea.webp',

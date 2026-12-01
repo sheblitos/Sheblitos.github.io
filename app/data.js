@@ -11,7 +11,7 @@ window.FB = {
     whatsappPretty: '+34 603 083 325',
     email: 'hello@freedivingbrain.com',
     inbox: 'hello@freedivingbrain.com', // FormSubmit target used by the main site's booking form
-    instagram: 'https://www.instagram.com/freediving_brain/',
+    instagram: 'https://www.instagram.com/barcelona.freedivers/',
     site: 'https://barcelonafreedivers.com'
   },
 
