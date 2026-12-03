@@ -21,6 +21,8 @@ COURSES = [
     ('Instructor', 'AIDA Instructor', '10–21 days · max 3 candidates', '€1,500', '/courses/aida-instructor', 'instructor'),
 ]
 FAQ = [
+    ('What is Barcelona Freedivers?', 'Barcelona Freedivers is a freediving school in Barcelona, Spain. We teach AIDA courses from complete beginner to instructor, run training sessions for certified freedivers, winter freediving trips and team days. The school was founded by Abdelrahman Shebl, AIDA Instructor Trainer and Judge, and was previously called Freediving Brain.'),
+    ('How much is a freediving course in Barcelona?', 'At Barcelona Freedivers the Beginner course (AIDA 1 + AIDA 2, 2.5 days) costs €420. AIDA 3 is €460, AIDA 4 is €575 and the AIDA Instructor course is €1,500. All equipment is included.'),
     ('Do I need any experience?', 'No. The Beginner course is made for complete beginners. You only need to be comfortable in the water.'),
     ('Is freediving safe?', 'Yes, when it is taught properly. Every session is led by an AIDA Instructor Trainer, in small groups, with strict buddy and safety rules from day one.'),
     ('Where do the courses take place?', 'In Barcelona: pool sessions first, then open-water dives in the Mediterranean.'),
@@ -34,14 +36,30 @@ ladder = ''.join(
     for i, (name, aida, meta, price, href, _) in enumerate(COURSES, 1))
 faq_html = ''.join(f'<details class="bf-faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
 
+ORG = URL + '/#organization'
 ld = [
-    {"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": "Barcelona Freedivers",
-     "description": "AIDA freediving school in Barcelona: courses from beginner to instructor, pool and open-water training, winter trips and team days.",
-     "url": URL + "/", "logo": URL + "/logo-full.png", "image": URL + "/og-image.jpg", "telephone": "+34603083325",
-     "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"},
-     "founder": {"@type": "Person", "name": "Abdelrahman Shebl", "jobTitle": "AIDA Instructor Trainer"},
-     "makesOffer": [{"@type": "Offer", "name": f"{n} — {a}", "price": p.replace('€', '').replace(',', ''), "priceCurrency": "EUR", "url": URL + h}
-                    for n, a, _, p, h, _ in COURSES]},
+    {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": URL + "/#website", "url": URL + "/", "name": "Barcelona Freedivers",
+         "alternateName": ["BarcelonaFreedivers", "Barcelona Freedivers school"], "inLanguage": "en", "publisher": {"@id": ORG}},
+        {"@type": ["SportsActivityLocation", "EducationalOrganization"], "@id": ORG, "name": "Barcelona Freedivers",
+         "alternateName": ["Freediving Brain", "BarcelonaFreedivers"],
+         "description": "Barcelona Freedivers is a freediving school in Barcelona, Spain, teaching AIDA courses from beginner to instructor in the pool and the Mediterranean, plus training for certified freedivers, winter freediving trips and team days.",
+         "url": URL + "/", "logo": {"@type": "ImageObject", "url": URL + "/logo-full.png"}, "image": URL + "/og-image.jpg",
+         "telephone": "+34603083325", "email": "hello@freedivingbrain.com", "priceRange": "€€",
+         "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Catalonia", "addressCountry": "ES"},
+         "areaServed": [{"@type": "City", "name": "Barcelona"}, {"@type": "AdministrativeArea", "name": "Catalonia"}],
+         "sport": "Freediving",
+         "knowsAbout": ["Freediving", "Apnea", "AIDA freediving courses", "Breath-hold training", "Equalization", "Freediving safety"],
+         "founder": {"@id": URL + "/about/shebl#person"},
+         "sameAs": ["https://www.instagram.com/freediving_brain/"],
+         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Freediving courses in Barcelona", "itemListElement": [
+             {"@type": "Offer", "price": p.replace('€', '').replace(',', ''), "priceCurrency": "EUR", "url": URL + h,
+              "itemOffered": {"@type": "Course", "name": f"{n} freediving course ({a})", "description": d,
+                              "provider": {"@id": ORG}}}
+             for n, a, d, p, h, _ in COURSES]}},
+        {"@type": "Person", "@id": URL + "/about/shebl#person", "name": "Abdelrahman Shebl", "alternateName": "Shebl",
+         "jobTitle": "AIDA Instructor Trainer & Judge", "url": URL + "/about/shebl", "worksFor": {"@id": ORG}},
+    ]},
     {"@context": "https://schema.org", "@type": "FAQPage",
      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
 ]
@@ -54,12 +72,12 @@ page = f'''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="pM-Q4COXMF1RaXnDa1TjGoto4Wmm2b0T_fFWu_de0FQ" />
-<title>Freediving Courses in Barcelona | Barcelona Freedivers</title>
-<meta name="description" content="Learn to freedive in Barcelona. AIDA courses from beginner to instructor in the pool and the Mediterranean. Beginner course (AIDA 1 + 2) €420, no experience needed.">
+<title>Barcelona Freedivers | Freediving School &amp; AIDA Courses in Barcelona</title>
+<meta name="description" content="Barcelona Freedivers is a freediving school in Barcelona: AIDA courses from beginner to instructor, in the pool and the sea. Beginner course (AIDA 1 + 2) €420.">
 <link rel="canonical" href="{URL}/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{URL}/">
-<meta property="og:title" content="Freediving Courses in Barcelona | Barcelona Freedivers">
+<meta property="og:title" content="Barcelona Freedivers | Freediving School &amp; AIDA Courses in Barcelona">
 <meta property="og:description" content="AIDA freediving courses from beginner to instructor, in the pool and the Mediterranean. Small groups, all equipment included.">
 <meta property="og:image" content="{URL}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -73,7 +91,7 @@ page = f'''<!DOCTYPE html>
 <section class="bf-hero photo-hero">
   {pic('commx-21', 'Two freedivers descending together along the line', 'bf-hero-img', 'center 40%', eager=True)}
   <div class="bf-hero-inner">
-    <p class="bf-eyebrow">AIDA freediving school · Barcelona</p>
+    <p class="bf-eyebrow">Barcelona Freedivers · AIDA freediving school</p>
     <h1>Learn to freedive<br><em>in Barcelona.</em></h1>
     <p class="bf-hero-lead">Calm, small-group AIDA courses in the pool and the Mediterranean. No experience needed.</p>
     <div class="bf-actions"><a href="/book?for=beginners" class="bf-btn">Book now</a><a href="/courses" class="bf-btn bf-btn-ghost">See all courses</a></div>

@@ -51,7 +51,7 @@ FONT_HREF = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;60
 HEAD_LINKS = ('<!-- BF:HEAD -->\n<link rel="icon" type="image/png" href="/logo-mark.png">'
               '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
               f'<link rel="stylesheet" href="{FONT_HREF}">'
-              '<link rel="stylesheet" href="/site.css?v=3"><script src="/site.js?v=3" defer></script>\n<!-- /BF:HEAD -->')
+              '<link rel="stylesheet" href="/site.css?v=4"><script src="/site.js?v=3" defer></script>\n<!-- /BF:HEAD -->')
 
 # pages whose first banner sits on a photo (gets light text)
 PHOTO_HERO = {

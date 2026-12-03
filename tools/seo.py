@@ -6,7 +6,9 @@ Idempotent: the managed block between <!-- BF:SEO --> markers is rebuilt each ru
 - Open Graph + Twitter tags (og:image = the page's own banner photo)
 - shorter titles where Google would cut them, descriptions <= 160 characters
 - descriptive alt text on banner and card photos
-- noindex on the 404 page; Instagram link in the school's structured data
+- noindex on the 404 page
+- structured data linked to one brand entity (Barcelona Freedivers, #organization) and one author (#person)
+- sitemap.xml, robots.txt (AI crawlers allowed) and llms.txt rebuilt
 """
 import glob, html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +43,38 @@ def shorten(d, n=158):
     if len(d) <= 160: return d
     cut = d[:n]; k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
     return cut[:k + 1] if k > 90 else cut[:cut.rfind(' ')].rstrip(',;:·—-') + '.'
+
+ORG, PERSON = DOMAIN + '/#organization', DOMAIN + '/about/shebl#person'
+ORG_TYPES = {'Organization', 'EducationalOrganization', 'SportsActivityLocation', 'LocalBusiness', 'SportsOrganization'}
+CRUMBS = {'/courses': 'Courses', '/trips': 'Trips', '/learn': 'Learn', '/about': 'About', '/training': 'Training',
+          '/team-building': 'Teams', '/faq': 'FAQ', '/': 'Home'}
+def types(x):
+    v = x.get('@type', []); return set(v if isinstance(v, list) else [v])
+def link_entities(x, top=False):
+    """Point every mention of the school / of Shebl at the same @id so Google sees one brand entity."""
+    if isinstance(x, list): return [link_entities(i) for i in x]
+    if not isinstance(x, dict): return x
+    if '@graph' in x: return {**x, '@graph': [link_entities(i, top=True) for i in x['@graph']]}
+    if x.get('name') == 'Barcelona Freedivers' and types(x) & ORG_TYPES and not top and x.get('@id') in (None, ORG):
+        return {'@type': 'Organization', '@id': ORG, 'name': 'Barcelona Freedivers', 'url': DOMAIN + '/'}
+    if x.get('name') == 'Abdelrahman Shebl' and 'Person' in types(x):
+        x = {'@id': PERSON, **x}
+        if 'worksFor' in x: x['worksFor'] = {'@type': 'Organization', '@id': ORG, 'name': 'Barcelona Freedivers', 'url': DOMAIN + '/'}
+        if not x.get('sameAs'): x.pop('sameAs', None)
+    if 'BreadcrumbList' in types(x):
+        for li in x.get('itemListElement', []):
+            path = li.get('item', '').replace(DOMAIN, '') or '/'
+            if path in CRUMBS: li['name'] = CRUMBS[path]
+    return {k: (link_entities(v) if k not in ('@context',) else v) for k, v in x.items()}
+def fix_ld(t, canon, img):
+    def one(m):
+        try: d = json.loads(m.group(1))
+        except ValueError: return m.group(0)
+        d = link_entities(d, top=True)
+        if 'Article' in types(d) or 'BlogPosting' in types(d):
+            d.setdefault('mainEntityOfPage', canon); d.setdefault('image', img); d.setdefault('inLanguage', 'en')
+        return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+    return re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', one, t, flags=re.S)
 
 changed = 0
 for f in sorted(glob.glob('**/*.html', recursive=True)):
@@ -86,9 +120,19 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
     if f == '404.html':
         block.append('<meta name="robots" content="noindex">')
     t = t.replace('</head>', '<!-- BF:SEO -->\n' + '\n'.join(block) + '\n<!-- /BF:SEO -->\n</head>', 1)
-    # school data: link to Instagram
-    if f == 'index.html' and '"sameAs"' not in t:
-        t = t.replace('"telephone": "+34603083325",', '"telephone": "+34603083325", "sameAs": ["https://www.instagram.com/freediving_brain/"],', 1)
+    t = fix_ld(t, canon, img)
     if t != o:
         open(f, 'w', encoding='utf-8').write(t); changed += 1
 print(changed, 'pages updated')
+
+# ---- sitemap lastmod, robots.txt with AI crawlers ----
+import datetime
+today = datetime.date.today().isoformat()
+sm = open('sitemap.xml', encoding='utf-8').read()
+open('sitemap.xml', 'w', encoding='utf-8').write(re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{today}</lastmod>', sm))
+bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+        'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended']
+open('robots.txt', 'w').write('# Barcelona Freedivers: search engines and AI assistants are welcome.\n'
+                              + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots)
+                              + 'User-agent: *\nAllow: /\n\n' + f'Sitemap: {DOMAIN}/sitemap.xml\n')
+print('sitemap lastmod', today, '· robots.txt written')

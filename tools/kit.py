@@ -32,7 +32,7 @@ def head_from(path, title=None, desc=None, extra=''):
     h = re.sub(r'<script\b(?![^>]*ld\+json)[^>]*>.*?</script>', '', h, flags=re.S)
     h = re.sub(r'<link\b(?![^>]*rel="canonical")(?![^>]*rel="alternate")[^>]*>', '', h)
     h = re.sub(r'<noscript>.*?</noscript>', '', h, flags=re.S)
-    h = re.sub(r'<meta charset[^>]*>|<meta name="viewport"[^>]*>', '', h)
+    h = re.sub(r'<meta charset[^>]*>|<meta name="viewport"[^>]*>|<meta name="robots"[^>]*>', '', h)
     h = re.sub(r'<!--.*?-->', '', h, flags=re.S)
     if title:
         h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', h, flags=re.S)
@@ -49,6 +49,10 @@ def head_from(path, title=None, desc=None, extra=''):
 
 def page(path, body, title=None, desc=None, extra_head='', body_class=''):
     head = head_from(path, title, desc, extra_head)
+    # structured data passed in extra_head replaces any older block of the same @type
+    for ty in re.findall(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "(\w+)"', extra_head):
+        blocks = re.findall(r'<script type="application/ld\+json">\s*\{\s*"@context":\s*"https://schema.org",\s*"@type":\s*"%s".*?</script>\s*' % ty, head, flags=re.S)
+        for b in blocks[:-1]: head = head.replace(b, '', 1)
     # structured FAQ data always mirrors the questions visible on the page
     head = re.sub(r'<script type="application/ld\+json">\s*\{\s*"@context":\s*"https://schema.org",\s*"@type":\s*"FAQPage".*?</script>\s*', '', head, flags=re.S)
     qa = re.findall(r'<details class="bf-faq-item"><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)
@@ -122,6 +126,11 @@ def book(eyebrow, title, text, item, sid='book'):
             f'    <a href="/book{("?for=" + item) if item else ""}" class="bf-btn">Book now</a>\n'
             f'    <p class="bf-book-alt">Prefer to talk first? <a href="{WA}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>\n'
             '  </div>\n</section>\n<!-- /BF:BOOK -->')
+
+def answer(q, a):
+    """Short visible answer near the top of a page: what Google and AI answers quote."""
+    return (f'<section class="bf-sec bf-answer-sec"><div class="bf-wrap bf-narrow"><div class="bf-answer">'
+            f'<p class="bf-answer-q">{q}</p><p class="bf-answer-a">{a}</p></div></div></section>')
 
 def trust():
     return ('<ul class="bf-trust"><li><strong>160+</strong> freedivers certified</li><li><strong>AIDA</strong> Instructor Trainer &amp; Judge</li>'

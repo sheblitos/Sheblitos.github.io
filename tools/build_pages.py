@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 6: rebuild every page on the shared kit (one template).
 Run: python3 tools/build_pages.py && python3 tools/rebrand.py"""
-import glob, html, os, re, sys
+import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 os.chdir(ROOT)
@@ -34,13 +34,23 @@ body = (hero('commx-21', 'Freediving courses · Barcelona', 'From beginner<br><e
              ['AIDA certified', 'Pool + Mediterranean', 'All equipment included'],
              [btn('/book?for=beginners'), btn('#levels', 'Compare the levels', ghost=True)])
         + trust()
+        + answer('How much is a freediving course in Barcelona?',
+                 'At Barcelona Freedivers, the Beginner course (AIDA 1 + AIDA 2, 2.5 days, no experience needed) is €420. '
+                 'AIDA 3 is €460 (3 days), AIDA 4 is €575 (4 days) and the AIDA Instructor course is €1,500. '
+                 'Every course runs in Barcelona, in the pool and the Mediterranean, with all equipment included.')
         + sec(heading('Courses', 'Choose your level', 'Each level is a full AIDA certification. AIDA 1 and AIDA 2 are always taught together as the Beginner course.') + ladder(), alt=True, sid='levels')
         + sec('<div class="bf-two">' + '<div>' + heading('Every course includes', 'Everything you need', 'Bring a swimsuit and a towel. We take care of the rest.') + '</div>'
               + '<div>' + checklist(INCLUDED) + '</div></div>')
         + sec(heading('Good to know', 'Course questions') + faq(COURSE_FAQ) + f'<p class="bf-more">{link("/faq", "All questions →")}</p>', alt=True, narrow=True)
         + book('Ready to start?', 'Book your course', 'Choose your level and tell us when you would like to come. We confirm dates within 48 hours.', 'courses'))
+def ld(d): return '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False) + '</script>'
+ORGREF = {"@type": "Organization", "@id": URL + "/#organization", "name": "Barcelona Freedivers", "url": URL + "/"}
+COURSE_LIST = ld({"@type": "ItemList", "name": "Freediving courses at Barcelona Freedivers", "itemListElement": [
+    {"@type": "ListItem", "position": i, "url": URL + h, "name": n} for i, (n, h) in enumerate([
+        ('Beginner course · AIDA 1 + AIDA 2', '/courses/beginners'), ('Intermediate · AIDA 3', '/courses/aida-3'),
+        ('Advanced · AIDA 4', '/courses/aida-4'), ('AIDA Instructor course', '/courses/aida-instructor')], 1)]})
 done.append(page('courses/index.html', body, 'AIDA Freediving Courses in Barcelona | Barcelona Freedivers',
-                  'AIDA freediving courses in Barcelona: Beginner (AIDA 1 + 2) €420, Intermediate (AIDA 3) €460, Advanced (AIDA 4) €575 and Instructor €1,500. Small groups, all equipment included.'))
+                  'AIDA freediving courses in Barcelona: Beginner (AIDA 1 + 2) €420, Intermediate (AIDA 3) €460, Advanced (AIDA 4) €575 and Instructor €1,500. Small groups, all equipment included.', COURSE_LIST))
 
 COURSE_PAGES = {
  'courses/beginners/index.html': dict(
@@ -58,6 +68,7 @@ COURSE_PAGES = {
          ('Can I book AIDA 1 or AIDA 2 on its own?', 'No. AIDA 1 and AIDA 2 are always taught together as one course, so you learn in the right order: pool first, then the sea.'),
          ('How deep will I go?', 'The course works towards dives of around 20 m, always at your own pace and comfort.'),
          ('Is equipment included?', 'Yes, all equipment is included in the course price.')],
+    qa=('What is the Beginner freediving course in Barcelona?', 'The Beginner course at Barcelona Freedivers combines AIDA 1 and AIDA 2 in 2.5 days: pool sessions first, then guided dives in the Mediterranean towards around 20&nbsp;m. It costs €420 with all equipment included, needs no experience and ends with two internationally recognised AIDA certificates.'),
     next=('Intermediate', 'AIDA 3', '/courses/aida-3'),
     seo=('Beginner Freediving Course Barcelona | AIDA 1 + AIDA 2 · €420', 'Learn to freedive in Barcelona. The Beginner course combines AIDA 1 and AIDA 2: pool and Mediterranean open water, two certificates, all equipment included. €420.')),
  'courses/aida-3/index.html': dict(
@@ -70,6 +81,7 @@ COURSE_PAGES = {
     faq=[('What changes from AIDA 2 to AIDA 3?', 'AIDA 3 develops deeper open-water technique, freefall, more advanced equalisation, stronger safety skills and more independent training awareness.'),
          ('Do I need AIDA 2 first?', 'Yes. AIDA 3 requires AIDA 2 or a recognised equivalent certification.'),
          ('Is mouthfill part of deeper freediving?', 'Mouthfill is an advanced equalisation strategy used by deeper freedivers. Whether and when it is introduced depends on your Frenzel control, depth needs and readiness.')],
+    qa=('What is the AIDA 3 course?', 'AIDA 3 is the intermediate AIDA freediving level. At Barcelona Freedivers it takes 3 days in the pool and the Mediterranean, works on freefall, advanced equalisation and depth to around 30&nbsp;m, and costs €460 with all equipment included. You need AIDA 2 or an equivalent certificate.'),
     next=('Advanced · Master', 'AIDA 4', '/courses/aida-4'),
     seo=('AIDA 3 Freediving Course Barcelona | Intermediate · €460', 'AIDA 3 freediving course in Barcelona: freefall, advanced equalisation and depth to around 30 m in the Mediterranean. 3 days, €460, all equipment included.')),
  'courses/aida-4/index.html': dict(
@@ -82,6 +94,7 @@ COURSE_PAGES = {
     faq=[('Who is AIDA 4 for?', 'Experienced freedivers who have AIDA 3 and want to develop advanced depth, rescue, training planning and self-coaching skills.'),
          ('Is AIDA 4 only about reaching 40 metres?', 'No. Depth is only one part. Advanced rescue, technique, planning, equalisation and training intelligently are central to the Master Freediver level.'),
          ('Does AIDA 4 prepare me for instructor training?', 'Yes. It builds the technical, safety and self-coaching foundation expected before instructor-level training.')],
+    qa=('What is the AIDA 4 course?', 'AIDA 4 is the Master Freediver level. At Barcelona Freedivers it takes 4 days, covers advanced depth to around 40&nbsp;m, advanced rescue and self-coaching, and costs €575 with all equipment included. You need AIDA 3 and a current first aid certificate.'),
     next=('Instructor', 'AIDA Instructor', '/courses/aida-instructor'),
     seo=('AIDA 4 Freediving Course Barcelona | Master Freediver · €575', 'AIDA 4 Master Freediver course in Barcelona: advanced depth to around 40 m, rescue and self-coaching. 4 days, €575, all equipment included.')),
  'courses/aida-instructor/index.html': dict(
@@ -95,6 +108,7 @@ COURSE_PAGES = {
     faq=[('Who should apply?', 'Experienced freedivers who meet the AIDA prerequisites and are ready to move from performing skills to teaching, evaluating and managing safety.'),
          ('How long is the programme?', 'A 10–21 day mentored programme, depending on the candidate, schedule and teaching-practice plan.'),
          ('Who leads the instructor training?', 'Shebl, an AIDA Instructor Trainer and Judge, with a small-cohort mentoring approach and supervised teaching practice.')],
+    qa=('How do I become an AIDA freediving instructor in Barcelona?', 'Barcelona Freedivers runs the AIDA Instructor course in Barcelona: a 10–21 day mentored programme with AIDA Instructor Trainer Shebl, for a maximum of 3 candidates, at €1,500. Places are by application and you need to meet the AIDA instructor prerequisites.'),
     next=('Training', 'Pool and open water', '/training'),
     seo=('AIDA Instructor Course Barcelona | €1,500 · Max 3 Candidates', 'Become an AIDA freediving instructor in Barcelona. 10–21 day mentored programme with AIDA Instructor Trainer Shebl, max 3 candidates, €1,500.')),
 }
@@ -118,6 +132,7 @@ for path, c in COURSE_PAGES.items():
                 [btn(f"/book?for={c['item']}"), btn('/courses', 'All courses', ghost=True)], pos=c['pos'],
                 crumbs='<a href="/courses">Courses</a> · ' + c['level'])
     body += trust()
+    body += answer(c['qa'][0], c['qa'][1])
     body += sec(photo_split(learn_html, c['learn_img'], ''))
     if c.get('steps'):
         body += sec(heading('How it works', 'Pool first. <em>Then the sea.</em>') + steps(c['steps']), alt=True)
@@ -142,6 +157,9 @@ def session(img, eyebrow, title, text, price, unit, items, item):
 body = (hero('tr-openwater', 'Training · certified freedivers', 'Freediving training<br><em>in Barcelona.</em>',
              'Keep progressing after your course: pool and open-water sessions with Shebl in the water with you.',
              ['All certified levels', 'Pool ~1.5 h', 'Open water ~2 h'], [btn('/book?for=training-pool'), btn('#sessions', 'See sessions', ghost=True)], pos='center 50%')
+        + answer('Where can I train freediving in Barcelona?',
+                 'Barcelona Freedivers runs training sessions for certified freedivers of any agency: pool sessions (about 1.5 hours, €48) '
+                 'and open-water sessions in the Mediterranean with buoy and line (about 2 hours, €72), guided by AIDA Instructor Trainer Shebl. You pay per session.')
         + sec(heading('Sessions', 'Two ways to train', 'Pay per session. Every session is confirmed within 24 hours.')
               + '<div class="bf-sessions">'
               + session('pl-band-2', 'Pool · ~1.5 hours', 'Pool training', 'Static and dynamic in Barcelona\'s indoor pool. A controlled environment with full focus on technique and breath.',
@@ -152,7 +170,10 @@ body = (hero('tr-openwater', 'Training · certified freedivers', 'Freediving tra
         + sec('<a class="bf-next" href="/courses/beginners"><span class="bf-eyebrow">Not certified yet?</span><b>Start with the Beginner course</b><span>AIDA 1 + AIDA 2 · 2.5 days · €420</span><em>Course details →</em></a>')
         + book('Training', 'Book a training session', 'Choose pool or open water and tell us when you would like to train.', 'training-pool'))
 done.append(page('training.html', body, 'Freediving Training Barcelona | Pool €48 · Open Water €72',
-                 'Freediving training in Barcelona for certified freedivers: pool sessions €48 and Mediterranean open-water sessions €72, guided by AIDA Instructor Trainer Shebl.'))
+                 'Freediving training in Barcelona for certified freedivers: pool sessions €48 and Mediterranean open-water sessions €72, guided by AIDA Instructor Trainer Shebl.', ld({"@type": "Service", "name": "Freediving training in Barcelona", "serviceType": "Freediving training for certified freedivers",
+        "provider": ORGREF, "areaServed": {"@type": "City", "name": "Barcelona"}, "url": URL + "/training",
+        "offers": [{"@type": "Offer", "name": "Pool training session (~1.5 h)", "price": "48", "priceCurrency": "EUR"},
+                   {"@type": "Offer", "name": "Open-water training session (~2 h)", "price": "72", "priceCurrency": "EUR"}]})))
 
 # =====================================================================
 # TRIPS
@@ -172,6 +193,9 @@ TRIP_FAQ = [
 body = (hero('exp-hero', 'Winter trips · 2026', 'Blue water.<br><em>Wild places.</em>',
              'Small-group freediving trips led by Shebl &amp; Rimi. Half the magic is underwater, the other half is at a table at sunset.',
              ['Dahab', 'Indonesia', 'Sri Lanka', 'Dates &amp; prices announced soon'], [btn('/book?for=trips'), btn('#trips', 'See the trips', ghost=True)], pos='center 55%')
+        + answer('Where does Barcelona Freedivers go on freediving trips?',
+                 'Barcelona Freedivers runs three small-group winter freediving trips: Dahab in Egypt (Red Sea), Indonesia (Bali to Komodo) and Sri Lanka. '
+                 'Shebl and Rimi lead every trip, and beginners are welcome. Dates and prices are announced to the booking list first.')
         + sec(heading('Choose your trip', 'Three winter trips') + cards([(h, i, '', t, x, n, p) for h, i, t, x, n, p in TRIPS]), sid='trips')
         + sec(heading('Why these trips', 'Good dives. Great places.') + textcards([
               ('Beautiful dives', 'Chosen for water, visibility and marine life.'), ('The land is half the story', 'Deserts, ruins, safaris and jungle hikes.'),
@@ -267,6 +291,9 @@ TEAM_FAQ = [
 body = (hero('dt-buoy', 'Teams · companies', 'Team building<br><em>in Barcelona &amp; beyond.</em>',
              'One-day team experiences and multi-day retreats. Build trust, communication and calm under pressure through freediving and breathwork.',
              ['1-day team experience', 'Custom retreats', 'Price on request'], [btn('/book?for=team'), btn('#formats', 'See formats', ghost=True)], pos='center 40%')
+        + answer('What is freediving team building?',
+                 'Barcelona Freedivers runs freediving and breathwork team building for companies: a full-day experience in Barcelona or a custom multi-day retreat. '
+                 'It starts dry on land, needs no experience and is led by AIDA Instructor Trainer Shebl. Price on request.')
         + sec(heading('Choose your format', 'One day or a full retreat') + textcards([
               ('Team Building Day · 1 day · Barcelona', 'Morning to afternoon. Breathwork on land, buddy work in the pool, an optional guided sea session, then a debrief your team can use on Monday.'),
               ('Custom Retreats · multiple days', 'A full retreat in Barcelona or abroad, designed around your team.')], cols=2, swipe=False), sid='formats')
@@ -386,9 +413,16 @@ def article(slug):
     others = [c for c in CARDS if c['slug'] != slug]
     k = [c['slug'] for c in CARDS].index(slug) if card else 0
     rel = (others[k % len(others):] + others)[:3]
+    old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+    dm = re.search(r'"dateModified":\s*"(\d{4}-\d\d-\d\d)"', old)
+    upd = ''
+    if dm:
+        import datetime
+        dd = datetime.date.fromisoformat(dm.group(1))
+        upd = f' · Updated <time datetime="{dd.isoformat()}">{dd.day} {dd.strftime("%B %Y")}</time>'
     head = (f'<section class="bf-sec bf-article-head"><div class="bf-wrap bf-narrow"><p class="bf-crumbs"><a href="/learn">Learn</a> · {esc(tag)}</p>'
             f'<h1>{h1}</h1>' + (f'<p class="bf-lead">{lead}</p>' if lead else '') +
-            f'<p class="bf-article-meta">Abdelrahman Shebl · AIDA Instructor Trainer · {mins} min read</p></div></section>')
+            f'<p class="bf-article-meta">By <a href="/about/shebl">Abdelrahman Shebl</a> · AIDA Instructor Trainer{upd} · {mins} min read</p></div></section>')
     fig = f'<div class="bf-wrap bf-narrow bf-article-fig">{pic(img, plain_title, "", "center 45%")}</div>' if img else ''
     body = (head + fig + f'<article class="bf-sec bf-prose-sec"><div class="bf-wrap bf-narrow bf-prose">{content}</div></article>'
             + sec(heading('Keep reading', 'Related articles') + cards([(c['href'], c['img'], '', esc(c['title']), esc(c['ex']), '', None) for c in rel]), alt=True)
