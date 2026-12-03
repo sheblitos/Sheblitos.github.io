@@ -6,13 +6,8 @@ from PIL import Image
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = 'https://barcelonafreedivers.com'
 
-def pic(name, alt, cls='', pos=None, eager=False):
-    w, h = Image.open(name + '.jpg').size
-    st = f' style="object-position:{pos}"' if pos else ''
-    c = f' class="{cls}"' if cls else ''
-    ld = 'eager" fetchpriority="high' if eager else 'lazy'
-    return (f'<picture{c}><source srcset="/{name}.avif" type="image/avif"><source srcset="/{name}.webp" type="image/webp">'
-            f'<img src="/{name}.jpg" alt="{alt}" width="{w}" height="{h}" loading="{ld}" decoding="async"{st}></picture>')
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import pic
 
 COURSES = [
     ('Beginner', 'AIDA 1 + AIDA 2', '2.5 days · pool + sea · no experience needed', '€420', '/courses/beginners', 'beginners'),
@@ -81,7 +76,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:description" content="AIDA freediving courses from beginner to instructor, in the pool and the Mediterranean. Small groups, all equipment included.">
 <meta property="og:image" content="{URL}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" type="image/avif" href="/commx-21.avif">
+<link rel="preload" as="image" type="image/avif" href="/commx-21-m.avif" media="(max-width:760px)"><link rel="preload" as="image" type="image/avif" href="/commx-21.avif" media="(min-width:761px)">
 <link rel="stylesheet" href="/type-system.css?v=5">
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
 </head>
@@ -162,7 +157,7 @@ page = f'''<!DOCTYPE html>
     <p class="bf-eyebrow">Good to know</p>
     <h2>Questions before you start</h2>
     <div class="bf-faq">{faq_html}</div>
-    <p class="bf-more"><a href="/faq" class="bf-link">All questions →</a></p>
+    <p class="bf-more"><a href="/faq" class="bf-link">All questions →</a> &nbsp; <a href="/learn/freediving-barcelona" class="bf-link">Guide: freediving in Barcelona →</a></p>
   </div>
 </section>
 

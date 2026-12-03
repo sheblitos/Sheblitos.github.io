@@ -17,6 +17,10 @@ DOMAIN = re.search(r"URL = '([^']+)'", open('tools/kit.py').read()).group(1)
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-VR5PT4F97R"></script>'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VR5PT4F97R');</script>")
 TITLES = {
+    'about.html': 'About Barcelona Freedivers | Freediving School in Barcelona',
+    'team-building/index.html': 'Freediving Team Building Barcelona | Barcelona Freedivers',
+    'courses/aida-instructor/index.html': 'AIDA Freediving Instructor Course Barcelona | €1,500',
+    'book/index.html': 'Book a Freediving Course in Barcelona | Barcelona Freedivers',
     'learn/aida1-vs-aida2/index.html': 'AIDA 1 vs AIDA 2: Which Freediving Course First?',
     'learn/freediving-barcelona/index.html': 'Freediving in Barcelona: Your First Course Guide',
     'learn/freediving-weekend-barcelona/index.html': 'Freediving Weekend in Barcelona | Barcelona Freedivers',

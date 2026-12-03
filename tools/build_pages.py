@@ -67,7 +67,8 @@ COURSE_PAGES = {
     faq=[('Do I need any experience?', 'No. This course is made for complete beginners. You only need to be comfortable in the water.'),
          ('Can I book AIDA 1 or AIDA 2 on its own?', 'No. AIDA 1 and AIDA 2 are always taught together as one course, so you learn in the right order: pool first, then the sea.'),
          ('How deep will I go?', 'The course works towards dives of around 20 m, always at your own pace and comfort.'),
-         ('Is equipment included?', 'Yes, all equipment is included in the course price.')],
+         ('Is equipment included?', 'Yes, all equipment is included in the course price.'),
+         ('Is freediving the same as apnea?', 'Yes. In Spanish and Catalan, freediving is called apnea, so this is a curso de apnea in Barcelona: AIDA 1 + AIDA 2, in the pool and the Mediterranean.')],
     qa=('What is the Beginner freediving course in Barcelona?', 'The Beginner course at Barcelona Freedivers combines AIDA 1 and AIDA 2 in 2.5 days: pool sessions first, then guided dives in the Mediterranean towards around 20&nbsp;m. It costs €420 with all equipment included, needs no experience and ends with two internationally recognised AIDA certificates.'),
     next=('Intermediate', 'AIDA 3', '/courses/aida-3'),
     seo=('Beginner Freediving Course Barcelona | AIDA 1 + AIDA 2 · €420', 'Learn to freedive in Barcelona. The Beginner course combines AIDA 1 and AIDA 2: pool and Mediterranean open water, two certificates, all equipment included. €420.')),
@@ -167,6 +168,11 @@ body = (hero('tr-openwater', 'Training · certified freedivers', 'Freediving tra
               + session('students-buoy-openwater', 'Open water · ~2 hours', 'Mediterranean sessions', 'Buoy, line and open sea: depth repetitions, technique and the mental work of the real environment.',
                         '€72', 'per session', ['Mediterranean, buoy + line', 'All certified levels welcome', 'Safety lanyard included', 'Shebl in the water with you'], 'training-open-water')
               + '</div>', alt=True, sid='sessions')
+        + sec(heading('Good to know', 'Training questions') + faq([
+              ('Who can join a training session?', 'Certified freedivers of any level. If you already hold an AIDA certificate or an equivalent from another school, you can train with us.'),
+              ('How long is a session and what does it cost?', 'A pool session is about 1.5 hours and costs €48. An open-water session in the Mediterranean is about 2 hours and costs €72. You pay per session.'),
+              ('Who guides the sessions?', 'Shebl, AIDA Instructor Trainer and Judge. In open water he is in the water with you, with buoy, line and safety lanyard.'),
+              ('How do I book?', 'Choose pool or open water on the booking page and tell us when you would like to train. Every session is confirmed within 24 hours.')]), narrow=True)
         + sec('<a class="bf-next" href="/courses/beginners"><span class="bf-eyebrow">Not certified yet?</span><b>Start with the Beginner course</b><span>AIDA 1 + AIDA 2 · 2.5 days · €420</span><em>Course details →</em></a>')
         + book('Training', 'Book a training session', 'Choose pool or open water and tell us when you would like to train.', 'training-pool'))
 done.append(page('training.html', body, 'Freediving Training Barcelona | Pool €48 · Open Water €72',
@@ -260,7 +266,7 @@ ind = trip_page('freediving-trips/bali/index.html', 'bali', 'blj-hero', 'Indones
     'trip-indonesia', [('/freediving-trips/dahab', 'Dahab trip'), ('/freediving-trips/sri-lanka', 'Sri Lanka trip'), ('/trips', 'All trips'), ('/courses', 'Courses in Barcelona')])
 done.append(page('freediving-trips/bali/index.html', ind, 'Indonesia Freediving Trip | Bali to Komodo · Barcelona Freedivers',
     'Winter freediving trip across Indonesia with Barcelona Freedivers: Ubud, Amed, Gili Air and a 4-day liveaboard to Komodo. Small group, led by Shebl & Rimi.',
-    extra_head='\n<link rel="stylesheet" href="/trip.css?v=3">'))
+    extra_head='\n<link rel="stylesheet" href="/trip.css?v=3">' + ld({"@type": "TouristTrip", "name": 'Indonesia Freediving Trip: Bali to Komodo', "description": 'Small-group winter freediving trip across Indonesia with Barcelona Freedivers: Ubud, Amed, Gili Air and a 4-day liveaboard to Komodo, led by Shebl and Rimi.', "touristType": ["Beginner freedivers", "Certified freedivers"], "provider": ORGREF, "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Place", "name": s}} for i, s in enumerate(['Ubud', 'Amed', 'Gili Air', 'Komodo National Park', 'Labuan Bajo'], 1)]}})))
 
 sl = trip_page('freediving-trips/sri-lanka/index.html', 'sri-lanka', 'slj-hero', 'Sri Lanka', 'South coast to hill country · winter trip', 'Sri Lanka Freediving Trip',
     'The itinerary has a shape. The road has room.', 'Whale watching off Mirissa, south-coast surf, leopards in Yala and tea country at Ella. A private driver handles everything.',
@@ -277,7 +283,7 @@ sl = trip_page('freediving-trips/sri-lanka/index.html', 'sri-lanka', 'slj-hero',
     'trip-sri-lanka', [('/freediving-trips/dahab', 'Dahab trip'), ('/freediving-trips/bali', 'Indonesia trip'), ('/trips', 'All trips'), ('/courses', 'Courses in Barcelona')])
 done.append(page('freediving-trips/sri-lanka/index.html', sl, 'Sri Lanka Freediving Trip | Mirissa to Sigiriya · Barcelona Freedivers',
     'Winter freediving trip to Sri Lanka with Barcelona Freedivers: Mirissa, whale watching, surf, Yala, Ella and Sigiriya. Small group, led by Shebl & Rimi.',
-    extra_head='\n<link rel="stylesheet" href="/trip.css?v=3">'))
+    extra_head='\n<link rel="stylesheet" href="/trip.css?v=3">' + ld({"@type": "TouristTrip", "name": 'Sri Lanka Freediving Trip: Mirissa to Sigiriya', "description": 'Small-group winter freediving trip to Sri Lanka with Barcelona Freedivers: Mirissa, south-coast surf, Yala, Ella and Sigiriya, led by Shebl and Rimi.', "touristType": ["Beginner freedivers", "Certified freedivers"], "provider": ORGREF, "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "Place", "name": s}} for i, s in enumerate(['Mirissa', 'Yala', 'Ella', 'Sigiriya'], 1)]}})))
 
 # =====================================================================
 # TEAMS
@@ -399,7 +405,10 @@ CARDS = json.load(open('tools/content/learn/_cards.json'))
 body = (plain_head('Learn', 'Guides and articles<br><em>for every freediver.</em>', 'Technique, safety and the mental side of freediving, from your first breath-hold to deeper diving.')
         + sec(cards([(c['href'], c['img'], '', esc(c['title']), esc(c['ex']), esc(c['tag']), None) for c in CARDS], swipe=False), alt=True)
         + book('Ready to learn in the water?', 'Book your first freediving course', 'The Beginner course takes you from your first breath-hold to the open sea in 2.5 days.', 'beginners'))
-done.append(page('learn/index.html', body, 'Learn Freediving | Guides & Articles · Barcelona Freedivers'))
+done.append(page('learn/index.html', body, 'Learn Freediving | Guides & Articles · Barcelona Freedivers', None,
+    ld({"@type": "CollectionPage", "name": "Freediving guides by Barcelona Freedivers", "url": URL + "/learn", "publisher": ORGREF,
+        "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": URL + c['href'], "name": c['title']}
+                                                                 for i, c in enumerate(CARDS, 1)]}})))
 
 def article(slug):
     path = f'learn/{slug}/index.html'
@@ -425,6 +434,11 @@ def article(slug):
             f'<p class="bf-article-meta">By <a href="/about/shebl">Abdelrahman Shebl</a> · AIDA Instructor Trainer{upd} · {mins} min read</p></div></section>')
     fig = f'<div class="bf-wrap bf-narrow bf-article-fig">{pic(img, plain_title, "", "center 45%")}</div>' if img else ''
     body = (head + fig + f'<article class="bf-sec bf-prose-sec"><div class="bf-wrap bf-narrow bf-prose">{content}</div></article>'
+            + '<section class="bf-sec bf-author-sec"><div class="bf-wrap bf-narrow"><div class="bf-author">'
+            + pic('shebl', 'Abdelrahman Shebl', 'bf-author-img')
+            + '<div><p class="bf-author-name">Written by <a href="/about/shebl">Abdelrahman Shebl</a></p>'
+            '<p>Founder of Barcelona Freedivers, AIDA Instructor Trainer and Judge. Freediving since 2021 and teaching since 2022, '
+            'from first-time beginners to new instructors. <a href="/courses/beginners">Learn to freedive with him in Barcelona →</a></p></div></div></div></section>'
             + sec(heading('Keep reading', 'Related articles') + cards([(c['href'], c['img'], '', esc(c['title']), esc(c['ex']), '', None) for c in rel]), alt=True)
             + book('Learn in the water', 'Book your first freediving course', 'The Beginner course (AIDA 1 + AIDA 2) takes you from your first breath-hold to the open sea in 2.5 days.', 'beginners'))
     return page(path, body)

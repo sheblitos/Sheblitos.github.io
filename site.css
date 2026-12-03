@@ -531,3 +531,10 @@ a.bf-tcard:hover{border-color:var(--bf-brand)}
 .bf-answer-q{font-weight:700;color:var(--bf-ink);margin:0 0 .4rem;font-size:1.02rem}
 .bf-answer-a{margin:0;color:var(--bf-ink);line-height:1.6}
 .bf-article-meta a{color:var(--bf-brand);font-weight:600}
+/* article author box (E-E-A-T) */
+.bf-author-sec{padding-top:0}
+.bf-author{display:flex;gap:1.1rem;align-items:flex-start;border-top:1px solid var(--bf-line);padding-top:1.6rem}
+.bf-author-img img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 25%}
+.bf-author p{margin:0 0 .35rem;line-height:1.6}
+.bf-author-name{font-weight:700;color:var(--bf-ink)}
+.bf-author a{color:var(--bf-brand);font-weight:600}

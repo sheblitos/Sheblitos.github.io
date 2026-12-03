@@ -12,13 +12,28 @@ GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-VR5PT4F9
 
 def esc(s): return html.escape(s, quote=True)
 
+MOBILE_W = 828   # phones (390-430 px wide at 2x) never need more than this
+
+def mobile_variant(name):
+    """Make <name>-m.avif/.webp (828 px wide) once, for photos wider than that. Returns True if it exists."""
+    src = os.path.join(ROOT, name + '.jpg')
+    im = Image.open(src)
+    if im.width <= MOBILE_W * 1.15: return False
+    out = os.path.join(ROOT, name + '-m')
+    if not (os.path.exists(out + '.avif') and os.path.exists(out + '.webp')):
+        sm = im.convert('RGB').resize((MOBILE_W, round(im.height * MOBILE_W / im.width)), Image.LANCZOS)
+        sm.save(out + '.avif', quality=55); sm.save(out + '.webp', quality=72)
+    return True
+
 def pic(name, alt='', cls='', pos=None, eager=False):
     path = os.path.join(ROOT, name + '.jpg')
     w, h = Image.open(path).size
     st = f' style="object-position:{pos}"' if pos else ''
     c = f' class="{cls}"' if cls else ''
     ld = 'eager" fetchpriority="high' if eager else 'lazy'
-    return (f'<picture{c}><source srcset="/{name}.avif" type="image/avif"><source srcset="/{name}.webp" type="image/webp">'
+    mob = (f'<source media="(max-width:760px)" srcset="/{name}-m.avif" type="image/avif">'
+           f'<source media="(max-width:760px)" srcset="/{name}-m.webp" type="image/webp">') if mobile_variant(name) else ''
+    return (f'<picture{c}>{mob}<source srcset="/{name}.avif" type="image/avif"><source srcset="/{name}.webp" type="image/webp">'
             f'<img src="/{name}.jpg" alt="{esc(alt)}" width="{w}" height="{h}" loading="{ld}" decoding="async"{st}></picture>')
 
 def head_from(path, title=None, desc=None, extra=''):
