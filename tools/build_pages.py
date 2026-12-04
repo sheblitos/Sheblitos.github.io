@@ -12,9 +12,9 @@ done = []
 # =====================================================================
 LEVELS = [
     ('Beginner', 'AIDA 1 + AIDA 2', '2.5 days · pool + sea · no experience needed', '€420', '/courses/beginners'),
-    ('Intermediate', 'AIDA 3', '3 days · pool + sea · to ~30 m', '€460', '/courses/aida-3'),
-    ('Advanced · Master', 'AIDA 4', '4 days · pool + sea · to ~40 m', '€575', '/courses/aida-4'),
-    ('Instructor', 'AIDA Instructor', '10–21 days · max 3 candidates', '€1,500', '/courses/aida-instructor'),
+    ('Intermediate', 'AIDA 3', '3 days · pool + sea · to ~30 m', '€500', '/courses/aida-3'),
+    ('Advanced · Master', 'AIDA 4', '4 days · pool + sea · to ~40 m', '€650', '/courses/aida-4'),
+    ('Instructor', 'AIDA Instructor', '10–21 days · max 3 candidates', '€1,700', '/courses/aida-instructor'),
 ]
 def ladder():
     return '<div class="bf-levels bf-swipe">' + ''.join(
@@ -22,24 +22,25 @@ def ladder():
         f'<span class="bf-level-aida">{a}</span><span class="bf-level-meta">{m}</span><span class="bf-level-price">{p}</span>'
         f'<span class="bf-level-link">Course details →</span></a>' for i, (n, a, m, p, h) in enumerate(LEVELS, 1)) + '</div>'
 
-INCLUDED = ['All equipment', 'Small groups', 'AIDA certification', 'Pool + Mediterranean', 'Theory and course materials', 'English instruction']
+INCLUDED = ['All equipment: mask, fins, wetsuit, weights', 'Pool and sea sessions', 'AIDA certification', 'Insurance', 'Theory and course materials', 'Small groups', 'English instruction']
 COURSE_FAQ = [
     ('Do I need any experience?', 'Not for the Beginner course. It is made for complete beginners: you only need to be comfortable in the water. Each next level requires the one before it.'),
     ('Where do the courses take place?', 'In Barcelona: pool sessions first, then open-water dives in the Mediterranean.'),
+    ('Are there any extra costs?', 'No. The price includes everything: all equipment, pool and sea sessions, insurance, course materials and your AIDA certificate. You only bring a swimsuit and a towel.'),
     ('Are AIDA certificates recognised worldwide?', 'Yes. AIDA certificates are accepted at freediving schools, dive sites and liveaboards worldwide, and they do not expire.'),
     ('I already have a certificate from another school. Can I continue here?', 'Yes. AIDA certificates are recognised internationally, so you start from your next level. Certified freedivers can also join our training sessions.'),
 ]
 body = (hero('commx-21', 'Freediving courses · Barcelona', 'From beginner<br><em>to instructor.</em>',
              'Four AIDA levels, taught in small groups with the same calm, mind-first method. Start as a complete beginner and go as far as you want.',
-             ['AIDA certified', 'Pool + Mediterranean', 'All equipment included'],
+             ['AIDA certified', 'Pool + Mediterranean', 'Everything included'],
              [btn('/book?for=beginners'), btn('#levels', 'Compare the levels', ghost=True)])
         + trust()
         + answer('How much is a freediving course in Barcelona?',
                  'At Barcelona Freedivers, the Beginner course (AIDA 1 + AIDA 2, 2.5 days, no experience needed) is €420. '
-                 'AIDA 3 is €460 (3 days), AIDA 4 is €575 (4 days) and the AIDA Instructor course is €1,500. '
-                 'Every course runs in Barcelona, in the pool and the Mediterranean, with all equipment included.')
+                 'AIDA 3 is €500 (3 days), AIDA 4 is €650 (4 days) and the AIDA Instructor course is €1,700. '
+                 'Every course runs in Barcelona, in the pool and the Mediterranean, and the price includes everything: equipment, pool and sea sessions, insurance, materials and the AIDA certificate.')
         + sec(heading('Courses', 'Choose your level', 'Each level is a full AIDA certification. AIDA 1 and AIDA 2 are always taught together as the Beginner course.') + ladder(), alt=True, sid='levels')
-        + sec('<div class="bf-two">' + '<div>' + heading('Every course includes', 'Everything you need', 'Bring a swimsuit and a towel. We take care of the rest.') + '</div>'
+        + sec('<div class="bf-two">' + '<div>' + heading('Every course includes', 'Everything included. No extra fees.', 'The price you see is the price you pay. Bring a swimsuit and a towel; we take care of the rest.') + '</div>'
               + '<div>' + checklist(INCLUDED) + '</div></div>')
         + sec(heading('Good to know', 'Course questions') + faq(COURSE_FAQ) + f'<p class="bf-more">{link("/faq", "All questions →")}</p>', alt=True, narrow=True)
         + book('Ready to start?', 'Book your course', 'Choose your level and tell us when you would like to come. We confirm dates within 48 hours.', 'courses'))
@@ -50,7 +51,7 @@ COURSE_LIST = ld({"@type": "ItemList", "name": "Freediving courses at Barcelona 
         ('Beginner course · AIDA 1 + AIDA 2', '/courses/beginners'), ('Intermediate · AIDA 3', '/courses/aida-3'),
         ('Advanced · AIDA 4', '/courses/aida-4'), ('AIDA Instructor course', '/courses/aida-instructor')], 1)]})
 done.append(page('courses/index.html', body, 'AIDA Freediving Courses in Barcelona | Barcelona Freedivers',
-                  'AIDA freediving courses in Barcelona: Beginner (AIDA 1 + 2) €420, Intermediate (AIDA 3) €460, Advanced (AIDA 4) €575 and Instructor €1,500. Small groups, all equipment included.', COURSE_LIST))
+                  'AIDA freediving courses in Barcelona: Beginner (AIDA 1 + 2) €420, Intermediate (AIDA 3) €500, Advanced (AIDA 4) €650 and Instructor €1,700. Small groups, everything included.', COURSE_LIST))
 
 COURSE_PAGES = {
  'courses/beginners/index.html': dict(
@@ -67,51 +68,51 @@ COURSE_PAGES = {
     faq=[('Do I need any experience?', 'No. This course is made for complete beginners. You only need to be comfortable in the water.'),
          ('Can I book AIDA 1 or AIDA 2 on its own?', 'No. AIDA 1 and AIDA 2 are always taught together as one course, so you learn in the right order: pool first, then the sea.'),
          ('How deep will I go?', 'The course works towards dives of around 20 m, always at your own pace and comfort.'),
-         ('Is equipment included?', 'Yes, all equipment is included in the course price.'),
+         ('Are there any extra costs?', 'No. The price includes everything: all equipment, pool and sea sessions, insurance, course materials and your AIDA certificate. You only bring a swimsuit and a towel.'),
          ('Is freediving the same as apnea?', 'Yes. In Spanish and Catalan, freediving is called apnea, so this is a curso de apnea in Barcelona: AIDA 1 + AIDA 2, in the pool and the Mediterranean.')],
-    qa=('What is the Beginner freediving course in Barcelona?', 'The Beginner course at Barcelona Freedivers combines AIDA 1 and AIDA 2 in 2.5 days: pool sessions first, then guided dives in the Mediterranean towards around 20&nbsp;m. It costs €420 with all equipment included, needs no experience and ends with two internationally recognised AIDA certificates.'),
+    qa=('What is the Beginner freediving course in Barcelona?', 'The Beginner course at Barcelona Freedivers combines AIDA 1 and AIDA 2 in 2.5 days: pool sessions first, then guided dives in the Mediterranean towards around 20&nbsp;m. It costs €420 with everything included, needs no experience and ends with two internationally recognised AIDA certificates.'),
     next=('Intermediate', 'AIDA 3', '/courses/aida-3'),
-    seo=('Beginner Freediving Course Barcelona | AIDA 1 + AIDA 2 · €420', 'Learn to freedive in Barcelona. The Beginner course combines AIDA 1 and AIDA 2: pool and Mediterranean open water, two certificates, all equipment included. €420.')),
+    seo=('Beginner Freediving Course Barcelona | AIDA 1 + AIDA 2 · €420', 'Learn to freedive in Barcelona. The Beginner course combines AIDA 1 and AIDA 2: pool and Mediterranean open water, two certificates, everything included. €420.')),
  'courses/aida-3/index.html': dict(
-    level='Intermediate', aida='AIDA 3', price='€460', days='3 days', item='aida-3', img='commx-15', pos='center 30%',
+    level='Intermediate', aida='AIDA 3', price='€500', days='3 days', item='aida-3', img='commx-15', pos='center 30%',
     title='AIDA 3 freediving course', em='Where freediving starts to feel different.',
     lead='You develop freefall, refine equalisation and learn how relaxation and attention change as the dives become deeper.',
-    facts=['AIDA 3', '3 days', 'Pool + sea', '€460'],
+    facts=['AIDA 3', '3 days', 'Pool + sea', '€500'],
     learn=['Freefall and depth technique', 'Advanced equalisation', 'Pool performance development', 'Rescue and safety refinement', 'Mental performance protocol', 'AIDA 3 certification'],
     learn_img='commx-21', requirement='AIDA 2 (or the Beginner course) or a recognised equivalent.',
     faq=[('What changes from AIDA 2 to AIDA 3?', 'AIDA 3 develops deeper open-water technique, freefall, more advanced equalisation, stronger safety skills and more independent training awareness.'),
          ('Do I need AIDA 2 first?', 'Yes. AIDA 3 requires AIDA 2 or a recognised equivalent certification.'),
          ('Is mouthfill part of deeper freediving?', 'Mouthfill is an advanced equalisation strategy used by deeper freedivers. Whether and when it is introduced depends on your Frenzel control, depth needs and readiness.')],
-    qa=('What is the AIDA 3 course?', 'AIDA 3 is the intermediate AIDA freediving level. At Barcelona Freedivers it takes 3 days in the pool and the Mediterranean, works on freefall, advanced equalisation and depth to around 30&nbsp;m, and costs €460 with all equipment included. You need AIDA 2 or an equivalent certificate.'),
+    qa=('What is the AIDA 3 course?', 'AIDA 3 is the intermediate AIDA freediving level. At Barcelona Freedivers it takes 3 days in the pool and the Mediterranean, works on freefall, advanced equalisation and depth to around 30&nbsp;m, and costs €500 with everything included. You need AIDA 2 or an equivalent certificate.'),
     next=('Advanced · Master', 'AIDA 4', '/courses/aida-4'),
-    seo=('AIDA 3 Freediving Course Barcelona | Intermediate · €460', 'AIDA 3 freediving course in Barcelona: freefall, advanced equalisation and depth to around 30 m in the Mediterranean. 3 days, €460, all equipment included.')),
+    seo=('AIDA 3 Freediving Course Barcelona | Intermediate · €500', 'AIDA 3 freediving course in Barcelona: freefall, advanced equalisation and depth to around 30 m in the Mediterranean. 3 days, €500, everything included.')),
  'courses/aida-4/index.html': dict(
-    level='Advanced · Master', aida='AIDA 4', price='€575', days='4 days', item='aida-4', img='c2s-sea', pos='center 40%',
+    level='Advanced · Master', aida='AIDA 4', price='€650', days='4 days', item='aida-4', img='c2s-sea', pos='center 40%',
     title='AIDA 4 freediving course', em='The Master Freediver level.',
     lead='Go beyond completing dives: understand training, advanced rescue, deeper technique and how to coach your own progression intelligently.',
-    facts=['AIDA 4', '4 days', 'Pool + sea', '€575'],
+    facts=['AIDA 4', '4 days', 'Pool + sea', '€650'],
     learn=['Advanced depth development', 'Advanced rescue and safety', 'Equalisation and deep-dive strategy', 'Self-coaching and training planning', 'Pool and open-water performance', 'AIDA 4 certification'],
     learn_img='training-line', requirement='AIDA 3 and a current first aid certificate.',
     faq=[('Who is AIDA 4 for?', 'Experienced freedivers who have AIDA 3 and want to develop advanced depth, rescue, training planning and self-coaching skills.'),
          ('Is AIDA 4 only about reaching 40 metres?', 'No. Depth is only one part. Advanced rescue, technique, planning, equalisation and training intelligently are central to the Master Freediver level.'),
          ('Does AIDA 4 prepare me for instructor training?', 'Yes. It builds the technical, safety and self-coaching foundation expected before instructor-level training.')],
-    qa=('What is the AIDA 4 course?', 'AIDA 4 is the Master Freediver level. At Barcelona Freedivers it takes 4 days, covers advanced depth to around 40&nbsp;m, advanced rescue and self-coaching, and costs €575 with all equipment included. You need AIDA 3 and a current first aid certificate.'),
+    qa=('What is the AIDA 4 course?', 'AIDA 4 is the Master Freediver level. At Barcelona Freedivers it takes 4 days, covers advanced depth to around 40&nbsp;m, advanced rescue and self-coaching, and costs €650 with everything included. You need AIDA 3 and a current first aid certificate.'),
     next=('Instructor', 'AIDA Instructor', '/courses/aida-instructor'),
-    seo=('AIDA 4 Freediving Course Barcelona | Master Freediver · €575', 'AIDA 4 Master Freediver course in Barcelona: advanced depth to around 40 m, rescue and self-coaching. 4 days, €575, all equipment included.')),
+    seo=('AIDA 4 Freediving Course Barcelona | Master Freediver · €650', 'AIDA 4 Master Freediver course in Barcelona: advanced depth to around 40 m, rescue and self-coaching. 4 days, €650, everything included.')),
  'courses/aida-instructor/index.html': dict(
-    level='Instructor', aida='AIDA Instructor', price='€1,500', days='10–21 days', item='instructor', img='instructor-students', pos='center 40%',
+    level='Instructor', aida='AIDA Instructor', price='€1,700', days='10–21 days', item='instructor', img='instructor-students', pos='center 40%',
     title='AIDA Instructor course', em='From doing to teaching.',
     lead='A small-cohort instructor pathway for experienced freedivers ready to teach skills clearly, safely and confidently.',
-    facts=['AIDA Instructor', '10–21 days', 'Max 3 candidates', '€1,500'],
+    facts=['AIDA Instructor', '10–21 days', 'Max 3 candidates', '€1,700'],
     learn=['Teaching AIDA 1–3 skills and theory', 'AIDA standards and course structure', 'Safety leadership and problem solving', 'Supervised teaching practice',
            'Feedback and instructor development', 'Mentoring with AIDA Instructor Trainer Shebl'],
     learn_img='pool-coaching-session', requirement='The AIDA instructor prerequisites. Places by application.',
     faq=[('Who should apply?', 'Experienced freedivers who meet the AIDA prerequisites and are ready to move from performing skills to teaching, evaluating and managing safety.'),
          ('How long is the programme?', 'A 10–21 day mentored programme, depending on the candidate, schedule and teaching-practice plan.'),
          ('Who leads the instructor training?', 'Shebl, an AIDA Instructor Trainer and Judge, with a small-cohort mentoring approach and supervised teaching practice.')],
-    qa=('How do I become an AIDA freediving instructor in Barcelona?', 'Barcelona Freedivers runs the AIDA Instructor course in Barcelona: a 10–21 day mentored programme with AIDA Instructor Trainer Shebl, for a maximum of 3 candidates, at €1,500. Places are by application and you need to meet the AIDA instructor prerequisites.'),
+    qa=('How do I become an AIDA freediving instructor in Barcelona?', 'Barcelona Freedivers runs the AIDA Instructor course in Barcelona: a 10–21 day mentored programme with AIDA Instructor Trainer Shebl, for a maximum of 3 candidates, at €1,700. Places are by application and you need to meet the AIDA instructor prerequisites.'),
     next=('Training', 'Pool and open water', '/training'),
-    seo=('AIDA Instructor Course Barcelona | €1,500 · Max 3 Candidates', 'Become an AIDA freediving instructor in Barcelona. 10–21 day mentored programme with AIDA Instructor Trainer Shebl, max 3 candidates, €1,500.')),
+    seo=('AIDA Instructor Course Barcelona | €1,700 · Max 3 Candidates', 'Become an AIDA freediving instructor in Barcelona. 10–21 day mentored programme with AIDA Instructor Trainer Shebl, max 3 candidates, €1,700.')),
 }
 GUIDES_FOR = {
     'beginners': [('/learn/aida1-vs-aida2', 'AIDA 1 vs AIDA 2', 'What each level covers and why we teach them together.'),
@@ -138,7 +139,7 @@ for path, c in COURSE_PAGES.items():
     if c.get('steps'):
         body += sec(heading('How it works', 'Pool first. <em>Then the sea.</em>') + steps(c['steps']), alt=True)
     body += sec('<div class="bf-two"><div>' + heading('The course', 'At a glance') + info([
-        ('Price', c['price'] + ' · all equipment included'), ('Duration', c['days']), ('Where', 'Barcelona: pool and the Mediterranean'),
+        ('Price', c['price'] + ' · everything included, no extra fees'), ('Duration', c['days']), ('Where', 'Barcelona: pool and the Mediterranean'),
         ('Group', 'Small groups' if c['item'] != 'instructor' else 'Max 3 candidates'), ('Requirement', c['requirement']), ('Instructor', 'Shebl, AIDA Instructor Trainer &amp; Judge')])
         + f'<div class="bf-actions" style="margin-top:1.5rem">{btn("/book?for=" + c["item"])}</div></div>'
         + '<div>' + heading('Good to know', 'Questions') + faq(c['faq']) + '</div></div>', alt=not c.get('steps'))
@@ -380,7 +381,8 @@ FAQS = [
    ('Are AIDA certifications recognised internationally?', 'Yes. They are accepted worldwide at dive sites, liveaboards and freediving schools, and they do not expire.'),
    ('I have a certificate from another school. Can I continue here?', 'Yes. Your certificate transfers directly and you start from your next level. Certified freedivers can also join our training sessions.')]),
  ('Prices &amp; booking', [
-   ('How much do courses cost?', 'Beginner (AIDA 1 + AIDA 2) €420 · AIDA 3 €460 · AIDA 4 €575 · Instructor €1,500. All equipment is included. Training: pool €48, open water €72 per session.'),
+   ('How much do courses cost?', 'Beginner (AIDA 1 + AIDA 2) €420 · AIDA 3 €500 · AIDA 4 €650 · Instructor €1,700. Everything is included: equipment, pool and sea sessions, insurance, materials and the AIDA certificate. Training: pool €48, open water €72 per session.'),
+   ('Are there any extra costs?', 'No. The price includes everything: all equipment, pool and sea sessions, insurance, course materials and your AIDA certificate. You only bring a swimsuit and a towel.'),
    ('How do I book?', 'Tap Book now, choose what you would like to do and when. We confirm dates within 48 hours.'),
    ('When are the course dates?', 'Courses run throughout the year in Barcelona. Book now or message us and we will confirm the next available dates.')]),
  ('Our method', [

@@ -149,4 +149,4 @@ def answer(q, a):
 
 def trust():
     return ('<ul class="bf-trust"><li><strong>160+</strong> freedivers certified</li><li><strong>AIDA</strong> Instructor Trainer &amp; Judge</li>'
-            '<li><strong>Small</strong> groups</li><li><strong>All</strong> equipment included</li></ul>')
+            '<li><strong>Small</strong> groups</li><li><strong>Everything</strong> included</li></ul>')

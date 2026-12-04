@@ -11,17 +11,17 @@ from kit import pic
 
 COURSES = [
     ('Beginner', 'AIDA 1 + AIDA 2', '2.5 days · pool + sea · no experience needed', '€420', '/courses/beginners', 'beginners'),
-    ('Intermediate', 'AIDA 3', '3 days · pool + sea · to ~30 m', '€460', '/courses/aida-3', 'aida-3'),
-    ('Advanced · Master', 'AIDA 4', '4 days · pool + sea · to ~40 m', '€575', '/courses/aida-4', 'aida-4'),
-    ('Instructor', 'AIDA Instructor', '10–21 days · max 3 candidates', '€1,500', '/courses/aida-instructor', 'instructor'),
+    ('Intermediate', 'AIDA 3', '3 days · pool + sea · to ~30 m', '€500', '/courses/aida-3', 'aida-3'),
+    ('Advanced · Master', 'AIDA 4', '4 days · pool + sea · to ~40 m', '€650', '/courses/aida-4', 'aida-4'),
+    ('Instructor', 'AIDA Instructor', '10–21 days · max 3 candidates', '€1,700', '/courses/aida-instructor', 'instructor'),
 ]
 FAQ = [
     ('What is Barcelona Freedivers?', 'Barcelona Freedivers is a freediving school in Barcelona, Spain. We teach AIDA courses from complete beginner to instructor, run training sessions for certified freedivers, winter freediving trips and team days. The school was founded by Abdelrahman Shebl, AIDA Instructor Trainer and Judge, and was previously called Freediving Brain.'),
-    ('How much is a freediving course in Barcelona?', 'At Barcelona Freedivers the Beginner course (AIDA 1 + AIDA 2, 2.5 days) costs €420. AIDA 3 is €460, AIDA 4 is €575 and the AIDA Instructor course is €1,500. All equipment is included.'),
+    ('How much is a freediving course in Barcelona?', 'At Barcelona Freedivers the Beginner course (AIDA 1 + AIDA 2, 2.5 days) costs €420. AIDA 3 is €500, AIDA 4 is €650 and the AIDA Instructor course is €1,700. Everything is included: equipment, pool and sea sessions, insurance and the AIDA certificate, with no extra fees.'),
     ('Do I need any experience?', 'No. The Beginner course is made for complete beginners. You only need to be comfortable in the water.'),
     ('Is freediving safe?', 'Yes, when it is taught properly. Every session is led by an AIDA Instructor Trainer, in small groups, with strict buddy and safety rules from day one.'),
     ('Where do the courses take place?', 'In Barcelona: pool sessions first, then open-water dives in the Mediterranean.'),
-    ('Is equipment included?', 'Yes. All equipment is included in every course price. Bring a swimsuit and a towel.'),
+    ('Are there any extra costs?', 'No. The price includes everything: all equipment, pool and sea sessions, insurance, course materials and your AIDA certificate. You only bring a swimsuit and a towel.'),
 ]
 
 ladder = ''.join(
@@ -73,7 +73,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:url" content="{URL}/">
 <meta property="og:title" content="Barcelona Freedivers | Freediving School &amp; AIDA Courses in Barcelona">
-<meta property="og:description" content="AIDA freediving courses from beginner to instructor, in the pool and the Mediterranean. Small groups, all equipment included.">
+<meta property="og:description" content="AIDA freediving courses from beginner to instructor, in the pool and the Mediterranean. Small groups, everything included.">
 <meta property="og:image" content="{URL}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" type="image/avif" href="/commx-21-m.avif" media="(max-width:760px)"><link rel="preload" as="image" type="image/avif" href="/commx-21.avif" media="(min-width:761px)">
@@ -105,7 +105,7 @@ page = f'''<!DOCTYPE html>
         <li><b>Technique &amp; safety</b><span>Equalisation, finning, rescue and buddy skills.</span></li>
         <li><b>The Mediterranean</b><span>Guided open-water dives, building towards around 20 m.</span></li>
       </ol>
-      <p class="bf-price-line"><strong>€420</strong> · 2.5 days · all equipment included</p>
+      <p class="bf-price-line"><strong>€420</strong> · 2.5 days · everything included, no extra fees</p>
       <div class="bf-actions"><a href="/book?for=beginners" class="bf-btn">Book now</a><a href="/courses/beginners" class="bf-link">Course details →</a></div>
     </div>
     <div class="bf-photo-stack">
