@@ -106,7 +106,7 @@ def gauge(c, depth, opacity=1.0):
 
 
 def top_label(c, num, pillar, fill=DIM, depth=None):
-    s = f"{num:02d} / {pillar}" + (f" / −{depth} m" if depth is not None else "")
+    s = (f"{num:02d} / " if isinstance(num, int) and num > 0 else "") + pillar + (f" / −{depth} m" if depth is not None else "")
     halo = {"stroke_width": 3, "stroke_fill": DEEP} if fill == CREAM else {}   # on photos
     c.d.text((X, 150), s, font=mono(22), fill=fill, anchor="lt", **halo)
     c.boxes.append(("top label", c.d.textbbox((X, 150), s, font=mono(22), anchor="lt", **{k: v for k, v in halo.items() if k == "stroke_width"}), True))

@@ -819,15 +819,16 @@
         "The best leadership",
         "training I ever had."
       ],
-      "subline": "It happened at a buoy in the Red Sea.",
+      "subline": "It happened teaching freediving in Dahab.",
       "images": [
         {
           "type": "photo",
           "src": "post-42",
           "mode": "top",
-          "crop_top": 0.27
+          "crop_top": 0.24
         }
-      ]
+      ],
+      "label_num": 0
     }
   ]
 }
