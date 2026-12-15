@@ -40,7 +40,7 @@ ld = [
          "alternateName": ["Freediving Brain", "BarcelonaFreedivers"],
          "description": "Barcelona Freedivers is a freediving school in Barcelona, Spain, teaching AIDA courses from beginner to instructor in the pool and the Mediterranean, plus training for certified freedivers, winter freediving trips and team days.",
          "url": URL + "/", "logo": {"@type": "ImageObject", "url": URL + "/logo-full.png"}, "image": URL + "/og-image.jpg",
-         "telephone": "+34603083325", "email": "hello@freedivingbrain.com", "priceRange": "€€",
+         "telephone": "+34603083325", "email": "hello@barcelonafreedivers.com", "priceRange": "€€",
          "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Catalonia", "addressCountry": "ES"},
          "areaServed": [{"@type": "City", "name": "Barcelona"}, {"@type": "AdministrativeArea", "name": "Catalonia"}],
          "sport": "Freediving",

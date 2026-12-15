@@ -14,7 +14,7 @@
   var TRIP = window.TRIP || {};
   var WA_NUMBER = '34603083325';
   var WA = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(TRIP.whatsapp || "Hi! I'm interested in a Freediving Brain trip.");
-  var EMAIL = 'shebl@freedivingbrain.com';
+  var EMAIL = 'hello@barcelonafreedivers.com';
 
   // Dates and prices
   var status = document.querySelector('[data-trip-status]');
@@ -76,7 +76,7 @@
     fd.append('_captcha', 'false');
     fd.append('_autoresponse', 'Thanks for your interest in the Freediving Brain ' + (TRIP.name || 'trip') + '! We have your message and will reply within 48 hours. Shebl & Rimi');
     btn.disabled = true; btn.textContent = 'Sending...';
-    fetch('https://formsubmit.co/ajax/hello@freedivingbrain.com', {
+    fetch('https://formsubmit.co/ajax/hello@barcelonafreedivers.com', {
       method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
       body: new URLSearchParams(fd).toString()
     }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed'); }); })

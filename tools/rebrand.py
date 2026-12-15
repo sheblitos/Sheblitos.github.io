@@ -38,7 +38,7 @@ FOOTER = ('<!-- BF:FOOTER -->\n<footer id="footer" class="bf-foot">\n  <div clas
           '    <div><h4>Contact</h4><ul><li><a href="/book">Book now</a></li><li><a href="/about">About us</a></li><li><a href="/about/shebl">Shebl</a></li>'
           '<li><a href="https://wa.me/34603083325" target="_blank" rel="noopener">WhatsApp</a></li>'
           '<li><a href="https://www.instagram.com/freediving_brain/" target="_blank" rel="noopener">Instagram</a></li>'
-          '<li><a href="mailto:hello@freedivingbrain.com">Email us</a></li></ul></div>\n'
+          '<li><a href="mailto:hello@barcelonafreedivers.com">Email us</a></li></ul></div>\n'
           '  </div>\n  <div class="bf-foot-bottom"><span>&copy; 2026 Barcelona Freedivers &middot; Barcelona, Spain</span>'
           '<span>AIDA freediving school</span></div>\n</footer>\n'
           '<div class="dive-rope-panel" id="diveRope" aria-hidden="true"><div class="dr-rope"></div><div id="drBubbles"></div><div class="dr-tick" data-depth="10"><span class="dr-tick-label">10m</span><i class="dr-dash"></i></div><div class="dr-tick" data-depth="20"><span class="dr-tick-label">20m</span><i class="dr-dash"></i></div><div class="dr-tick" data-depth="30"><span class="dr-tick-label">30m</span><i class="dr-dash"></i></div><div class="dr-tick" data-depth="40"><span class="dr-tick-label">40m</span><i class="dr-dash"></i></div><div class="dr-tick" data-depth="50"><span class="dr-tick-label">50m</span><i class="dr-dash"></i></div><div class="dr-tick" data-depth="60"><span class="dr-tick-label">60m</span><i class="dr-dash"></i></div>'

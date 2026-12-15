@@ -391,7 +391,7 @@ FAQS = [
 faq_body = ''.join(f'<h2 class="bf-faq-group">{g}</h2>' + faq(items) for g, items in FAQS)
 body = (plain_head('Questions', 'Everything you need to know<br><em>before you dive in.</em>', "Can't find your answer? Ask us directly: there's no such thing as a stupid question before your first dive.")
         + sec(faq_body, narrow=True)
-        + sec(f'<div class="bf-contact"><b>Still have a question?</b><span>Message us on WhatsApp or email <a href="mailto:shebl@freedivingbrain.com">shebl@freedivingbrain.com</a>.</span>{btn(WA, "WhatsApp us")}</div>', alt=True, narrow=True)
+        + sec(f'<div class="bf-contact"><b>Still have a question?</b><span>Message us on WhatsApp or email <a href="mailto:hello@barcelonafreedivers.com">hello@barcelonafreedivers.com</a>.</span>{btn(WA, "WhatsApp us")}</div>', alt=True, narrow=True)
         + book('Ready to start?', 'Book your first freediving course', 'Tell us when you would like to come. We confirm dates within 48 hours.', 'beginners'))
 faqld = '<script type="application/ld+json">' + __import__('json').dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for _, items in FAQS for q, a in items]}, ensure_ascii=False) + '</script>'
