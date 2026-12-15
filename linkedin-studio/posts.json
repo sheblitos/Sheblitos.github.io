@@ -810,6 +810,24 @@
           "mode": "top"
         }
       ]
+    },
+    {
+      "num": 42,
+      "depth": 35,
+      "pillar": "FIND THE SIGNAL",
+      "headline": [
+        "The best leadership",
+        "training I ever had."
+      ],
+      "subline": "It happened at a buoy in the Red Sea.",
+      "images": [
+        {
+          "type": "photo",
+          "src": "post-42",
+          "mode": "top",
+          "crop_top": 0.27
+        }
+      ]
     }
   ]
 }
