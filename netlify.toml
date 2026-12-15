@@ -17,19 +17,19 @@
 
 [[redirects]]
   from = "/method"
-  to = "/learn/mammalian-dive-response"
+  to = "/learn/mammalian-dive-response/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/method/"
-  to = "/learn/mammalian-dive-response"
+  to = "/learn/mammalian-dive-response/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/method.html"
-  to = "/learn/mammalian-dive-response"
+  to = "/learn/mammalian-dive-response/"
   status = 301
   force = true
 
@@ -49,13 +49,13 @@
 # Removed pages
 [[redirects]]
   from = "/athlete-mental-performance"
-  to = "/team-building"
+  to = "/team-building/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/athlete-mental-performance/"
-  to = "/team-building"
+  to = "/team-building/"
   status = 301
   force = true
 
@@ -79,56 +79,56 @@
 
 [[redirects]]
   from = "/blog/freediving-and-adhd"
-  to = "/learn"
+  to = "/learn/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/freediving-and-adhd/"
-  to = "/learn"
+  to = "/learn/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/freediving-and-ptsd"
-  to = "/learn"
+  to = "/learn/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/freediving-and-ptsd/"
-  to = "/learn"
+  to = "/learn/"
   status = 301
   force = true
 
 # Step 3 site structure
 [[redirects]]
   from = "/freediving-course-barcelona"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/freediving-course-barcelona/"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/packages"
-  to = "/courses"
+  to = "/courses/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/packages/"
-  to = "/courses"
+  to = "/courses/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/packages.html"
-  to = "/courses"
+  to = "/courses/"
   status = 301
   force = true
 
@@ -152,13 +152,13 @@
 
 [[redirects]]
   from = "/blog"
-  to = "/learn"
+  to = "/learn/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/"
-  to = "/learn"
+  to = "/learn/"
   status = 301
   force = true
 
@@ -170,13 +170,13 @@
 
 [[redirects]]
   from = "/courses/aida-1"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/courses/aida-1/"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
@@ -206,13 +206,13 @@
 
 [[redirects]]
   from = "/corporate-team-building-barcelona"
-  to = "/team-building"
+  to = "/team-building/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/corporate-team-building-barcelona/"
-  to = "/team-building"
+  to = "/team-building/"
   status = 301
   force = true
 
@@ -242,25 +242,25 @@
 
 [[redirects]]
   from = "/es/curso-aida-1-barcelona"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/es/curso-aida-1-barcelona/"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/es/curso-aida-2-barcelona"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/es/curso-aida-2-barcelona/"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
@@ -285,26 +285,26 @@
 # Beginner course moved under Courses
 [[redirects]]
   from = "/beginners-course"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/beginners-course/"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 # AIDA 2 is only sold inside the Beginner course
 [[redirects]]
   from = "/courses/aida-2"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/courses/aida-2/"
-  to = "/courses/beginners"
+  to = "/courses/beginners/"
   status = 301
   force = true
 

@@ -80,6 +80,20 @@ def fix_ld(t, canon, img):
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
     return re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', one, t, flags=re.S)
 
+
+# ---- one URL per page: folders always end in "/" (the server 301s /courses to /courses/) ----
+DIRS = {os.path.dirname(f) for f in glob.glob('**/index.html', recursive=True) if not f.startswith('tools/') and os.path.dirname(f)}
+def slash(path):
+    m = re.match(r'(/[^?#"\s]*?)(/?)([?#][^"\s]*)?$', path)
+    if not m: return path
+    base, _, rest = m.groups()
+    return base + '/' + (rest or '') if base.strip('/') in DIRS else path
+def slash_urls(t):
+    # absolute site URLs anywhere (canonical, og:url, structured data, sitemap)
+    t = re.sub(re.escape(DOMAIN) + r'(/[^"\'<>\s?#)]*)', lambda m: DOMAIN + slash(m.group(1)), t)
+    # internal links
+    return re.sub(r'href="(/[^"]*)"', lambda m: 'href="' + slash(m.group(1)) + '"', t)
+
 changed = 0
 for f in sorted(glob.glob('**/*.html', recursive=True)):
     if f.startswith('tools/'): continue
@@ -125,6 +139,7 @@ for f in sorted(glob.glob('**/*.html', recursive=True)):
         block.append('<meta name="robots" content="noindex">')
     t = t.replace('</head>', '<!-- BF:SEO -->\n' + '\n'.join(block) + '\n<!-- /BF:SEO -->\n</head>', 1)
     t = fix_ld(t, canon, img)
+    t = slash_urls(t)
     if t != o:
         open(f, 'w', encoding='utf-8').write(t); changed += 1
 print(changed, 'pages updated')
@@ -132,7 +147,7 @@ print(changed, 'pages updated')
 # ---- sitemap lastmod, robots.txt with AI crawlers ----
 import datetime
 today = datetime.date.today().isoformat()
-sm = open('sitemap.xml', encoding='utf-8').read()
+sm = slash_urls(open('sitemap.xml', encoding='utf-8').read())
 open('sitemap.xml', 'w', encoding='utf-8').write(re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{today}</lastmod>', sm))
 bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
         'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended']
@@ -140,3 +155,8 @@ open('robots.txt', 'w').write('# Barcelona Freedivers: search engines and AI ass
                               + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in bots)
                               + 'User-agent: *\nAllow: /\n\n' + f'Sitemap: {DOMAIN}/sitemap.xml\n')
 print('sitemap lastmod', today, '· robots.txt written')
+for fn in ('llms.txt',):
+    s = open(fn, encoding='utf-8').read(); open(fn, 'w', encoding='utf-8').write(slash_urls(s))
+toml = open('netlify.toml', encoding='utf-8').read()
+open('netlify.toml', 'w', encoding='utf-8').write(re.sub(r'(to = ")(/[^"]*)"', lambda m: m.group(1) + slash(m.group(2)) + '"', toml))
+print('trailing slashes applied to', len(DIRS), 'folder pages')
