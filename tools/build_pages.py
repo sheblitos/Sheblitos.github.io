@@ -115,7 +115,7 @@ COURSE_PAGES = {
     seo=('AIDA Instructor Course Barcelona | €1,700 · Max 3 Candidates', 'Become an AIDA freediving instructor in Barcelona. 10–21 day mentored programme with AIDA Instructor Trainer Shebl, max 3 candidates, €1,700.')),
 }
 GUIDES_FOR = {
-    'beginners': [('/learn/aida1-vs-aida2', 'AIDA 1 vs AIDA 2', 'What each level covers and why we teach them together.'),
+    'beginners': [('/learn/aida1-vs-aida2', 'AIDA 1 + AIDA 2 explained', 'What you learn and why we teach them together.'),
                   ('/learn/freediving-safety', 'Freediving safety', 'The buddy system and the rules every freediver lives by.'),
                   ('/learn/how-to-hold-your-breath-longer', 'Hold your breath longer', 'The CO₂ method behind calm, longer breath-holds.')],
     'aida-3': [('/learn/frenzel-equalization', 'Frenzel equalisation', 'The core technique for comfortable depth.'),
