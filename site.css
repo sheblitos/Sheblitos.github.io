@@ -538,3 +538,10 @@ a.bf-tcard:hover{border-color:var(--bf-brand)}
 .bf-author p{margin:0 0 .35rem;line-height:1.6}
 .bf-author-name{font-weight:700;color:var(--bf-ink)}
 .bf-author a{color:var(--bf-brand);font-weight:600}
+.bf-prose .bf-faq{margin:1rem 0 2rem}
+.bf-prose .bf-faq-item summary{font-size:1rem}
+.bf-sources{padding-left:1.2rem;margin:.6rem 0 1rem;font-size:.92rem;line-height:1.55}
+.bf-sources li{margin:.35rem 0}
+.bf-sources a{color:var(--bf-brand);word-break:break-word}
+.bf-sources-note{font-size:.85rem;color:#4a6366;margin:0}
+.bf-article-head+.bf-answer-sec{padding-top:0;padding-bottom:1.75rem}

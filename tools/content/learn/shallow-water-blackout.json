@@ -1,7 +1,40 @@
 {
- "tag": "Safety · Hypoxia",
- "h1": "Shallow water blackout in freediving",
- "lead": "A freediver can feel close to the end of a dive and still be entering the highest-risk part of it. Understanding pressure, oxygen and active buddying is central to safe freediving.",
- "img": null,
- "content": "<div class=\"notice\"><strong>Never freedive alone.</strong> Breath-hold diving in water requires an actively supervising, trained buddy. Reading about rescue is not a substitute for practising it with a qualified instructor.</div>\n<h2>What shallow water blackout means</h2><p>In freediving, blackout can occur when oxygen available to the brain falls too low. The final part of an ascent deserves particular attention because pressure is decreasing quickly and the partial pressure of oxygen also falls.</p>\n<h2>Why the surface can be deceptive</h2><p>A diver may feel that the dive is almost finished, but safety continues through the ascent, surface arrival and recovery breaths. A buddy should stay close and attentive until the diver is clearly recovered.</p>\n<h2>Hyperventilation increases risk</h2><p>Excessive pre-dive hyperventilation lowers carbon dioxide and can delay the urge to breathe. It does not create a proportionate increase in oxygen reserve, so the diver may lose an important warning signal.</p>\n<h2>The buddy system</h2><p>An effective buddy knows the plan, meets the diver during the final part of the ascent, watches the airway and face closely at the surface and is prepared to respond immediately to loss of motor control or blackout.</p>\n<h2>Prevention is procedural</h2><p>Safe freediving relies on conservative planning, appropriate recovery, active supervision, no solo water apnea, and a culture where turning early is considered good judgement rather than failure.</p>\n<h2>Learn with an instructor</h2><p>Educational articles can help you understand the concepts, but equalization and safety skills should be developed progressively with direct feedback in an appropriate training environment.</p>"
+  "tag": "Safety · Hypoxia",
+  "h1": "Shallow water blackout in freediving",
+  "lead": "A freediver can feel close to the end of a dive and still be entering the highest-risk part of it. Understanding pressure, oxygen and active buddying is central to safe freediving.",
+  "img": null,
+  "content": "<div class=\"notice\"><strong>Never freedive alone.</strong> Breath-hold diving in water requires an actively supervising, trained buddy. Reading about rescue is not a substitute for practising it with a qualified instructor.</div>\n<h2>What shallow water blackout means</h2><p>In freediving, blackout can occur when oxygen available to the brain falls too low. The final part of an ascent deserves particular attention because pressure is decreasing quickly and the partial pressure of oxygen also falls.</p>\n<h2>Why the surface can be deceptive</h2><p>A diver may feel that the dive is almost finished, but safety continues through the ascent, surface arrival and recovery breaths. A buddy should stay close and attentive until the diver is clearly recovered.</p>\n<h2>Hyperventilation increases risk</h2><p>Excessive pre-dive hyperventilation lowers carbon dioxide and can delay the urge to breathe. It does not create a proportionate increase in oxygen reserve, so the diver may lose an important warning signal.</p>\n<h2>The buddy system</h2><p>An effective buddy knows the plan, meets the diver during the final part of the ascent, watches the airway and face closely at the surface and is prepared to respond immediately to loss of motor control or blackout.</p>\n<h2>Prevention is procedural</h2><p>Safe freediving relies on conservative planning, appropriate recovery, active supervision, no solo water apnea, and a culture where turning early is considered good judgement rather than failure.</p>\n<h2>Learn with an instructor</h2><p>Educational articles can help you understand the concepts, but equalization and safety skills should be developed progressively with direct feedback in an appropriate training environment.</p>",
+  "updated": "2026-12-16",
+  "answer": [
+    "What causes shallow water blackout?",
+    "Shallow water blackout is a loss of consciousness from low oxygen, usually near the end of a dive or just after surfacing. During the ascent, falling pressure lowers the oxygen pressure in the lungs, and hyperventilation before the dive makes it more likely. It is prevented by diving with a trained buddy and avoiding hyperventilation."
+  ],
+  "faq": [
+    [
+      "Can shallow water blackout happen in a pool?",
+      "Yes. It can happen in any water, including pools, especially with hyperventilation, repeated breath-holds or competitive breath-holding games. The CDC has documented fatal cases linked to these behaviors."
+    ],
+    [
+      "Are there warning signs before a blackout?",
+      "Often there are none that the diver notices, which is why it is dangerous. A buddy may see signs such as loss of motor control, blue lips or a blank stare."
+    ],
+    [
+      "What should a buddy do if a freediver blacks out?",
+      "Bring the airway out of the water, remove the mask, and use the trained rescue protocol: blow, tap, talk. Rescue skills should be learned and practised with a qualified instructor."
+    ]
+  ],
+  "sources": [
+    [
+      "Divers Alert Network (DAN): Hypoxia in breath-hold diving",
+      "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving/"
+    ],
+    [
+      "CDC MMWR (2015): Drowning outcomes related to dangerous underwater breath-holding behaviors",
+      "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6419a3.htm"
+    ],
+    [
+      "Frontiers in Physiology (2021): review of the physiology of deep breath-hold diving",
+      "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.639377"
+    ]
+  ]
 }

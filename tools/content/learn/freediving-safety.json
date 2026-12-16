@@ -1,7 +1,40 @@
 {
- "tag": "Safety · Freediving",
- "h1": "Freediving safety: the systems that make the sport possible",
- "lead": "Good freediving safety is not a rescue trick you learn at the end of a course. It is the framework around every dive: planning, buddying, observation and an immediate response when something is wrong.",
- "img": null,
- "content": "<div class=\"notice\"><strong>Core rule:</strong> Never practise breath-hold diving in water alone. A trained buddy must actively supervise the dive and be positioned to assist at the surface.</div>\n<h2>Why hypoxia matters in freediving</h2><p>During a breath-hold, oxygen is being consumed while carbon dioxide rises. A diver can feel relatively comfortable and still approach a low-oxygen state. That is why subjective comfort is not a reliable safety system.</p>\n<h2>LMC and blackout</h2><p>A loss of motor control (LMC) is a hypoxic event in which the diver may remain conscious but lose coordinated control. A blackout is a loss of consciousness caused by insufficient oxygen reaching the brain. Both require an immediate trained buddy response.</p>\n<h2>The surface is part of the dive</h2><p>Safety does not end when the face reaches air. The first moments after surfacing are important, and a buddy should remain attentive while the diver restores normal breathing and demonstrates clear responsiveness.</p>\n<h2>Why hyperventilation is dangerous</h2><p>Excessive pre-dive hyperventilation can reduce carbon dioxide and delay the urge to breathe without adding a meaningful oxygen reserve. That can remove an important warning signal and increase risk.</p>\n<h2>What an effective buddy actually does</h2><p>A buddy knows the dive plan, watches the final part of the ascent, meets the diver at the appropriate depth, maintains close observation at the surface and is trained to support the airway and respond to an LMC or blackout.</p>\n<h2>Depth, training and ego</h2><p>Progression should be based on repeatable technique and recovery, not on forcing a personal best. Turning around early is a normal safety decision. Good freedivers protect the quality of the next dive rather than gambling everything on the current one.</p>\n<h2>Learn rescue skills in person</h2><p>Reading about safety is useful, but rescue technique is a practical skill. It should be taught and rehearsed with a qualified freediving instructor so the response becomes familiar before it is ever needed.</p>"
+  "tag": "Safety · Freediving",
+  "h1": "Freediving safety: the systems that make the sport possible",
+  "lead": "Good freediving safety is not a rescue trick you learn at the end of a course. It is the framework around every dive: planning, buddying, observation and an immediate response when something is wrong.",
+  "img": null,
+  "content": "<div class=\"notice\"><strong>Core rule:</strong> Never practise breath-hold diving in water alone. A trained buddy must actively supervise the dive and be positioned to assist at the surface.</div>\n<h2>Why hypoxia matters in freediving</h2><p>During a breath-hold, oxygen is being consumed while carbon dioxide rises. A diver can feel relatively comfortable and still approach a low-oxygen state. That is why subjective comfort is not a reliable safety system.</p>\n<h2>LMC and blackout</h2><p>A loss of motor control (LMC) is a hypoxic event in which the diver may remain conscious but lose coordinated control. A blackout is a loss of consciousness caused by insufficient oxygen reaching the brain. Both require an immediate trained buddy response.</p>\n<h2>The surface is part of the dive</h2><p>Safety does not end when the face reaches air. The first moments after surfacing are important, and a buddy should remain attentive while the diver restores normal breathing and demonstrates clear responsiveness.</p>\n<h2>Why hyperventilation is dangerous</h2><p>Excessive pre-dive hyperventilation can reduce carbon dioxide and delay the urge to breathe without adding a meaningful oxygen reserve. That can remove an important warning signal and increase risk.</p>\n<h2>What an effective buddy actually does</h2><p>A buddy knows the dive plan, watches the final part of the ascent, meets the diver at the appropriate depth, maintains close observation at the surface and is trained to support the airway and respond to an LMC or blackout.</p>\n<h2>Depth, training and ego</h2><p>Progression should be based on repeatable technique and recovery, not on forcing a personal best. Turning around early is a normal safety decision. Good freedivers protect the quality of the next dive rather than gambling everything on the current one.</p>\n<h2>Learn rescue skills in person</h2><p>Reading about safety is useful, but rescue technique is a practical skill. It should be taught and rehearsed with a qualified freediving instructor so the response becomes familiar before it is ever needed.</p>",
+  "updated": "2026-12-16",
+  "answer": [
+    "Is freediving safe?",
+    "Freediving can be practised safely when you follow its safety system: never freedive alone, always dive with a trained buddy who watches you during the ascent and at the surface, avoid hyperventilation, and progress gradually. The main risk is blackout from low oxygen, which is why supervision matters."
+  ],
+  "faq": [
+    [
+      "What is the most important freediving safety rule?",
+      "Never freedive alone. A trained buddy must actively watch each dive and be ready to help at the surface. A blackout can happen without warning, and a buddy is what turns it into a rescue instead of a drowning."
+    ],
+    [
+      "Why is hyperventilation dangerous before a dive?",
+      "Fast, deep breathing lowers carbon dioxide and delays the urge to breathe, but it adds almost no oxygen. You can then black out before your body warns you."
+    ],
+    [
+      "What is the difference between an LMC and a blackout?",
+      "A loss of motor control (LMC) is a low-oxygen episode where the diver may stay conscious but lose control of their body. A blackout is a loss of consciousness. Both need an immediate, trained buddy response."
+    ]
+  ],
+  "sources": [
+    [
+      "Divers Alert Network (DAN): Hypoxia in breath-hold diving",
+      "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving/"
+    ],
+    [
+      "CDC MMWR (2015): Drowning outcomes related to dangerous underwater breath-holding behaviors",
+      "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6419a3.htm"
+    ],
+    [
+      "Frontiers in Physiology (2021): review of the physiology of deep breath-hold diving",
+      "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2021.639377"
+    ]
+  ]
 }

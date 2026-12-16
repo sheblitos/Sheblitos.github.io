@@ -435,7 +435,28 @@ def article(slug):
             f'<h1>{h1}</h1>' + (f'<p class="bf-lead">{lead}</p>' if lead else '') +
             f'<p class="bf-article-meta">By <a href="/about/shebl">Abdelrahman Shebl</a> · AIDA Instructor Trainer{upd} · {mins} min read</p></div></section>')
     fig = f'<div class="bf-wrap bf-narrow bf-article-fig">{pic(img, plain_title, "", "center 45%")}</div>' if img else ''
-    body = (head + fig + f'<article class="bf-sec bf-prose-sec"><div class="bf-wrap bf-narrow bf-prose">{content}</div></article>'
+    if d.get('updated'):
+        import datetime
+        dd = datetime.date.fromisoformat(d['updated'])
+        upd = f' · Updated <time datetime="{dd.isoformat()}">{dd.day} {dd.strftime("%B %Y")}</time>'
+        head = re.sub(r' · Updated <time[^>]*>.*?</time>', '', head)
+        head = head.replace(' · AIDA Instructor Trainer', ' · AIDA Instructor Trainer' + upd, 1)
+    quick = answer(*d['answer']) if d.get('answer') else ''
+    extra = ''
+    if d.get('faq'):
+        extra += '<h2>Frequently asked questions</h2>' + faq(d['faq'])
+    if d.get('sources'):
+        extra += ('<h2>Sources and further reading</h2><ol class="bf-sources">'
+                  + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in d['sources'])
+                  + '</ol><p class="bf-sources-note">Reviewed by Abdelrahman Shebl, AIDA Instructor Trainer. This guide is educational and does not replace in-water training with a qualified instructor or medical advice.</p>')
+    ld_art = ''
+    m = re.search(r'<script type="application/ld\+json">\s*(\{[^<]*?"@type":\s*"(?:Article|BlogPosting)".*?)</script>', old, re.S)
+    if m and d.get('updated'):
+        art = json.loads(m.group(1))
+        art['dateModified'] = d['updated']
+        if d.get('sources'): art['citation'] = [{'@type': 'CreativeWork', 'name': n, 'url': u} for n, u in d['sources']]
+        ld_art = '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + '</script>'
+    body = (head + quick + fig + f'<article class="bf-sec bf-prose-sec"><div class="bf-wrap bf-narrow bf-prose">{content}{extra}</div></article>'
             + '<section class="bf-sec bf-author-sec"><div class="bf-wrap bf-narrow"><div class="bf-author">'
             + pic('shebl', 'Abdelrahman Shebl', 'bf-author-img')
             + '<div><p class="bf-author-name">Written by <a href="/about/shebl">Abdelrahman Shebl</a></p>'
@@ -443,7 +464,7 @@ def article(slug):
             'from first-time beginners to new instructors. <a href="/courses/beginners">Learn to freedive with him in Barcelona →</a></p></div></div></div></section>'
             + sec(heading('Keep reading', 'Related articles') + cards([(c['href'], c['img'], '', esc(c['title']), esc(c['ex']), '', None) for c in rel]), alt=True)
             + book('Learn in the water', 'Book your first freediving course', 'The Beginner course (AIDA 1 + AIDA 2) takes you from your first breath-hold to the open sea in 2.5 days.', 'beginners'))
-    return page(path, body)
+    return page(path, body, extra_head=ld_art)
 for c in CARDS:
     done.append(article(c['slug']))
 

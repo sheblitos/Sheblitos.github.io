@@ -1,7 +1,40 @@
 {
- "tag": "Physiology · Breath-hold",
- "h1": "Breath-hold training for freediving: train the response, not the panic",
- "lead": "Longer breath-holds do not come only from bigger lungs. They come from better relaxation, efficient movement, understanding CO₂ signals and learning how the body behaves under apnea.",
- "img": null,
- "content": "<div class=\"notice\"><strong>Safety:</strong> Never do breath-hold training in water without an actively supervising trained buddy. Avoid aggressive hyperventilation. For dry apnea, use a safe seated or lying position and stop if you feel unwell.</div>\n<h2>The urge to breathe is strongly influenced by CO₂</h2><p>During apnea, carbon dioxide rises and contributes to the urge to breathe. The first strong urge does not automatically mean oxygen is critically low, but it also does not tell you exactly how much oxygen remains. This is why training should develop awareness without turning sensations into a competition.</p>\n<h2>Relaxation changes oxygen demand</h2><p>Muscular tension costs oxygen. So does unnecessary movement. Freedivers improve efficiency by reducing work that does not contribute to the dive and by learning to stay mentally quiet as discomfort increases.</p>\n<h2>Contractions are information</h2><p>Diaphragm contractions are a normal part of many breath-holds. Experienced freedivers learn how their own contractions develop without assuming that a certain number or intensity is a universal safety marker.</p>\n<h2>CO₂ tolerance versus oxygen tolerance</h2><p>These ideas are often discussed separately, but they interact. CO₂-focused work changes how a diver experiences respiratory discomfort; oxygen-focused work concerns performance as oxygen availability falls. Neither should be trained recklessly or used to justify unsupervised maximum attempts.</p>\n<h2>Dry training, pool training and depth are different</h2><p>A dry static hold removes many environmental variables. Pool dynamics add movement and technique. Depth adds pressure, equalization, changing buoyancy and the psychological effect of descent. Progress in one context does not automatically transfer perfectly to another.</p>\n<h2>Measure quality, not only seconds</h2><p>Useful training markers include how relaxed the start felt, when unnecessary tension appeared, whether technique stayed clean, how the recovery felt and whether the session could be repeated safely. A personal best is only one data point.</p>"
+  "tag": "Physiology · Breath-hold",
+  "h1": "Breath-hold training for freediving: train the response, not the panic",
+  "lead": "Longer breath-holds do not come only from bigger lungs. They come from better relaxation, efficient movement, understanding CO₂ signals and learning how the body behaves under apnea.",
+  "img": null,
+  "content": "<div class=\"notice\"><strong>Safety:</strong> Never do breath-hold training in water without an actively supervising trained buddy. Avoid aggressive hyperventilation. For dry apnea, use a safe seated or lying position and stop if you feel unwell.</div>\n<h2>The urge to breathe is strongly influenced by CO₂</h2><p>During apnea, carbon dioxide rises and contributes to the urge to breathe. The first strong urge does not automatically mean oxygen is critically low, but it also does not tell you exactly how much oxygen remains. This is why training should develop awareness without turning sensations into a competition.</p>\n<h2>Relaxation changes oxygen demand</h2><p>Muscular tension costs oxygen. So does unnecessary movement. Freedivers improve efficiency by reducing work that does not contribute to the dive and by learning to stay mentally quiet as discomfort increases.</p>\n<h2>Contractions are information</h2><p>Diaphragm contractions are a normal part of many breath-holds. Experienced freedivers learn how their own contractions develop without assuming that a certain number or intensity is a universal safety marker.</p>\n<h2>CO₂ tolerance versus oxygen tolerance</h2><p>These ideas are often discussed separately, but they interact. CO₂-focused work changes how a diver experiences respiratory discomfort; oxygen-focused work concerns performance as oxygen availability falls. Neither should be trained recklessly or used to justify unsupervised maximum attempts.</p>\n<h2>Dry training, pool training and depth are different</h2><p>A dry static hold removes many environmental variables. Pool dynamics add movement and technique. Depth adds pressure, equalization, changing buoyancy and the psychological effect of descent. Progress in one context does not automatically transfer perfectly to another.</p>\n<h2>Measure quality, not only seconds</h2><p>Useful training markers include how relaxed the start felt, when unnecessary tension appeared, whether technique stayed clean, how the recovery felt and whether the session could be repeated safely. A personal best is only one data point.</p>",
+  "updated": "2026-12-16",
+  "answer": [
+    "How should you train breath-hold for freediving?",
+    "Train relaxation and CO₂ tolerance, not maximum suffering. Use dry tables (CO₂ and O₂) seated or lying down on land, and only do breath-holds in water with a trained buddy actively supervising. Judge progress by how relaxed and repeatable your holds feel, not only by the seconds."
+  ],
+  "faq": [
+    [
+      "What is the difference between a CO₂ table and an O₂ table?",
+      "A CO₂ table keeps the breath-hold the same and shortens the rest each round, so CO₂ builds up and you get used to the urge to breathe. An O₂ table keeps the rest the same and makes the hold longer, so you get used to lower oxygen. Both should be done on land and conservatively."
+    ],
+    [
+      "Are breath-hold contractions dangerous?",
+      "Diaphragm contractions are a normal response to rising CO₂ and are not a danger sign by themselves. But they do not tell you how much oxygen you have left, so they are not a safety marker."
+    ],
+    [
+      "Can I train breath-hold in water alone?",
+      "No. Breath-holding in water without a trained buddy watching you can be fatal, even in shallow water or a pool."
+    ]
+  ],
+  "sources": [
+    [
+      "Eur J Appl Physiol (2021): Physiology, pathophysiology and (mal)adaptations to chronic apnoeic training, a state-of-the-art review",
+      "https://pubmed.ncbi.nlm.nih.gov/33791844/"
+    ],
+    [
+      "Divers Alert Network (DAN): Hypoxia in breath-hold diving",
+      "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving/"
+    ],
+    [
+      "CDC MMWR (2015): Drowning outcomes related to dangerous underwater breath-holding behaviors",
+      "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6419a3.htm"
+    ]
+  ]
 }
