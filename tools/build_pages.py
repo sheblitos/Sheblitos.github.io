@@ -373,11 +373,14 @@ FAQS = [
  ('Getting started', [
    ('Do I need experience to start?', 'None at all. The Beginner course (AIDA 1 + AIDA 2) is designed for complete beginners: you only need basic comfort in water. All equipment is provided, in small groups with personal attention.'),
    ('I can barely hold my breath for 30 seconds. Can I still do this?', "Yes, and that's exactly where most students start. The urge to breathe is triggered by CO₂, not lack of oxygen, and your mind can learn to work with it. By the end of the first pool session most students hold their breath for well over two minutes."),
+   ('What is the difference between scuba diving and freediving?', 'Scuba divers breathe compressed air from a tank. Freedivers dive on a single breath, with no tank and no bubbles, so marine life often comes closer. Scuba skills like equalisation and comfort underwater transfer well; freediving adds breath-hold technique, relaxation and its own buddy safety system. <a href="/learn/scuba-vs-freediving">Scuba vs freediving guide →</a>'),
+   ('I am a scuba diver. Can I learn freediving quickly?', 'Usually yes. You already know how to equalise and feel at home underwater. The new parts are breath-hold, relaxation, Frenzel equalisation and freediving safety, all covered in the Beginner course (AIDA 1 + AIDA 2). Avoid deep freediving straight after a scuba dive.'),
    ('Is freediving safe?', 'Freediving is safe when practised with proper training, a qualified buddy and the right protocols, all covered from your first course. Every session is supervised by an AIDA Instructor Trainer, and we teach you to never dive alone.')]),
  ('Courses', [
    ('What is an AIDA freediving course?', 'An internationally recognised certification covering breath-hold technique, safety, equalisation and the mental game. We offer the Beginner course (AIDA 1 + AIDA 2), AIDA 3, AIDA 4 and the Instructor course, in Barcelona\'s pool and the Mediterranean.'),
    ('How long does each course take?', 'Beginner (AIDA 1 + AIDA 2): 2.5 days. AIDA 3: 3 days. AIDA 4: 4 days. Instructor: 10 to 21 days. All include equipment and AIDA certification on completion.'),
    ('How deep do you dive?', 'The Beginner course works towards around 20 m, AIDA 3 around 30 m and AIDA 4 around 40 m. Depth is always a consequence of calm, never the goal itself.'),
+   ('What do I need to pass each course?', 'Our courses follow the AIDA standards exactly. AIDA 2: 2:00 static breath-hold, 40 m dynamic and 12 m constant weight. AIDA 3: 2:45 static, 55 m dynamic and 24 m constant weight. Each level also has a theory exam.'),
    ('Are AIDA certifications recognised internationally?', 'Yes. They are accepted worldwide at dive sites, liveaboards and freediving schools, and they do not expire.'),
    ('I have a certificate from another school. Can I continue here?', 'Yes. Your certificate transfers directly and you start from your next level. Certified freedivers can also join our training sessions.')]),
  ('Prices &amp; booking', [
@@ -394,7 +397,7 @@ body = (plain_head('Questions', 'Everything you need to know<br><em>before you d
         + sec(f'<div class="bf-contact"><b>Still have a question?</b><span>Message us on WhatsApp or email <a href="mailto:hello@barcelonafreedivers.com">hello@barcelonafreedivers.com</a>.</span>{btn(WA, "WhatsApp us")}</div>', alt=True, narrow=True)
         + book('Ready to start?', 'Book your first freediving course', 'Tell us when you would like to come. We confirm dates within 48 hours.', 'beginners'))
 faqld = '<script type="application/ld+json">' + __import__('json').dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-    {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for _, items in FAQS for q, a in items]}, ensure_ascii=False) + '</script>'
+    {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<a [^>]*>[^<]*→</a>", "", a))).strip()}} for _, items in FAQS for q, a in items]}, ensure_ascii=False) + '</script>'
 p = page('faq.html', body)
 t = open(p).read(); t = re.sub(r'<script type="application/ld\+json">\{"@context":\s*"https://schema.org",\s*"@type":\s*"FAQPage".*?</script>', '', t, flags=re.S)
 open(p, 'w').write(t.replace('</head>', faqld + '\n</head>', 1)); done.append(p)
