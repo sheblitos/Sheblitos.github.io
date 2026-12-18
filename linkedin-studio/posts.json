@@ -888,6 +888,29 @@
           "mode": "top"
         }
       ]
+    },
+    {
+      "num": 46,
+      "label_num": 0,
+      "brand": "bf",
+      "depth": 15,
+      "pillar": "FREEDIVING 101",
+      "headline": [
+        "Freediving or",
+        "scuba diving?"
+      ],
+      "subline": "One breath, or one tank. Do you know the difference?",
+      "images": [
+        {
+          "type": "photo",
+          "src": "post-46",
+          "mode": "overlay",
+          "focus": [
+            0.5,
+            0.2
+          ]
+        }
+      ]
     }
   ]
 }
