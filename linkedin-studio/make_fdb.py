@@ -13,6 +13,7 @@ from pathlib import Path
 from PIL import Image, ImageFont
 import make_posts as m
 
+m.AUTO_THEME = False
 ROOT = Path(__file__).resolve().parent
 FDB = ROOT / "fdb"
 m.CONFIG, m.CAPTIONS, m.OUT, m.REVIEW = FDB / "posts.json", FDB / "captions", FDB / "output", FDB / "review"

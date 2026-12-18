@@ -274,7 +274,8 @@
           ],
           "gauge": false
         }
-      ]
+      ],
+      "brand": "bf"
     },
     {
       "num": 14,
@@ -619,7 +620,8 @@
           "type": "raw",
           "src": "post-31-slide"
         }
-      ]
+      ],
+      "brand": "bf"
     },
     {
       "num": 32,
@@ -675,7 +677,8 @@
           "src": "post-34",
           "mode": "top"
         }
-      ]
+      ],
+      "brand": "bf"
     },
     {
       "num": 35,
@@ -750,7 +753,8 @@
             0.3
           ]
         }
-      ]
+      ],
+      "brand": "bf"
     },
     {
       "num": 39,
@@ -768,7 +772,8 @@
           "src": "post-39",
           "mode": "top"
         }
-      ]
+      ],
+      "brand": "bf"
     },
     {
       "num": 40,
@@ -841,6 +846,24 @@
         "no dashboard."
       ],
       "subline": "What talking to strangers taught me about growth.",
+      "images": [
+        {
+          "type": "graphic"
+        }
+      ]
+    },
+    {
+      "num": 44,
+      "label_num": 0,
+      "brand": "profile",
+      "depth": 25,
+      "pillar": "FIND THE SIGNAL",
+      "headline": [
+        "I sold restaurant",
+        "software while",
+        "restaurants closed."
+      ],
+      "subline": "What COVID taught me about selling.",
       "images": [
         {
           "type": "graphic"

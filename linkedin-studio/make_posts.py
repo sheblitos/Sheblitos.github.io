@@ -38,6 +38,59 @@ def mono(s): return ImageFont.truetype(str(FONTS / "DMMono-Regular.ttf"), s)
 def lerp(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
+# ---------------------------------------------------------------- theme
+# "profile" matches the LinkedIn banner: light sky-blue, near-black navy text, bright blue accent, Outfit.
+# Set THEME = "ocean" for the original dark ocean look (Instrument Serif, DM Mono).
+# Two brands. "profile" matches the LinkedIn banner (light sky-blue, navy text, blue accent, Outfit) and is used
+# for marketing and career posts. "bf" is Barcelona Freedivers (deep teal, white text, Montserrat) for freediving
+# posts. A post picks one with "brand" in posts.json; without it, GO DEEP and TEAMS posts get "bf".
+from functools import lru_cache
+
+GRADE, RAY, SHADE = 0.18, (200, 235, 240), 0.85
+AUTO_THEME = True   # make_fdb.py turns this off and sets its own look
+
+
+@lru_cache(maxsize=None)
+def _vfont(name, size, weight):
+    f = ImageFont.truetype(str(FONTS / name), size)
+    f.set_variation_by_axes([weight])
+    return f
+
+
+THEMES = {
+    "profile": dict(SURFACE=(246, 250, 255), DEEP=(222, 236, 251), ABYSS=(200, 222, 247),
+                    CREAM=(14, 22, 38), DIM=(78, 94, 118), ACCENT=(26, 102, 224),
+                    GRADE=0.0, RAY=(255, 255, 255), SHADE=0.95,
+                    FOOTER_OS="Creative thinker × Hands-on builder",
+                    fonts=(("Outfit-Variable.ttf", 0.84, 700), ("Outfit-Variable.ttf", 0.86, 400), ("Outfit-Variable.ttf", 1.0, 600))),
+    "bf": dict(SURFACE=(10, 108, 116), DEEP=(4, 67, 74), ABYSS=(2, 34, 38),
+               CREAM=(255, 255, 255), DIM=(190, 222, 220), ACCENT=(159, 214, 210),
+               GRADE=0.12, RAY=(200, 235, 240), SHADE=0.88,
+               FOOTER_OS="Founder, Barcelona Freedivers",
+               fonts=(("Montserrat-Variable.ttf", 0.80, 700), ("Montserrat-Italic-Variable.ttf", 0.80, 400), ("Montserrat-Variable.ttf", 0.92, 600))),
+}
+
+
+def set_theme(name):
+    t = THEMES[name]; g = globals()
+    for k, v in t.items():
+        if k != "fonts":
+            g[k] = v
+    (hf, hs, hw), (sf, ss, sw), (mf, ms, mw) = t["fonts"]
+    g["serif"] = lambda s: _vfont(hf, int(s * hs), hw)
+    g["serif_i"] = lambda s: _vfont(sf, int(s * ss), sw)
+    g["mono"] = lambda s: _vfont(mf, int(s * ms), mw)
+
+
+def brand_of(p):
+    if "brand" in p:
+        return p["brand"]
+    return "bf" if ("GO DEEP" in p["pillar"] or "TEAMS" in p["pillar"]) else "profile"
+
+
+set_theme("profile")
+
+
 def depth_colors(depth):
     t0 = depth / GMAX
     return t0, lerp(SURFACE, DEEP, min(1, t0 * 1.1)), lerp(DEEP, ABYSS, t0)
@@ -70,7 +123,7 @@ def ocean_background(num, depth):
         x = random.randint(200, 1000); w = random.randint(40, 120)
         rd.polygon([(x, 0), (x + w, 0), (x + w * 3 - 300, H), (x - 300, H)], fill=int(26 * (1 - t0)))
     rays = rays.filter(ImageFilter.GaussianBlur(40))
-    return Image.composite(Image.new("RGB", (W, H), (200, 235, 240)), img, rays)
+    return Image.composite(Image.new("RGB", (W, H), RAY), img, rays)
 
 
 def bubbles(c, num, depth, avoid):
@@ -225,8 +278,11 @@ def crop_45(img, focus=None, face_y=0.32):
     return out.resize((W, H), Image.LANCZOS), note, mapped
 
 
-def grade(img, strength=0.18):
+def grade(img, strength=None):
     """Light teal grade. Never alters shapes, only color."""
+    strength = GRADE if strength is None else strength
+    if strength <= 0:
+        return img
     a = np.asarray(img).astype(np.float32) / 255
     lum = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2])[..., None]
     lo, hi = np.array(DEEP) / 255, np.array((205, 230, 228)) / 255
@@ -239,7 +295,7 @@ def darken(img, overlay, bright=False):
     alpha = np.zeros((H, 1), np.float32)
     ys = np.arange(H)
     start, full = (H * 0.32, H * 0.66) if bright else (H * 0.45, H * 0.78)
-    alpha[:, 0] = np.clip((ys - start) / (full - start), 0, 1) * 0.85
+    alpha[:, 0] = np.clip((ys - start) / (full - start), 0, 1) * SHADE
     if not overlay:  # clean mode: only enough for the footer
         start = H * 0.68
         alpha[:, 0] = np.clip((ys - start) / (H * 0.86 - start), 0, 1) * 0.85
@@ -481,7 +537,7 @@ def contact_sheet(rendered):
     for i, (label, path) in enumerate(rendered):
         x = pad + (i % cols) * (tw + pad); y = pad + (i // cols) * (th + lab + pad)
         sheet.paste(Image.open(path).resize((tw, th), Image.LANCZOS), (x, y))
-        d.text((x, y + th + 12), label, font=mono(16), fill=CREAM)
+        d.text((x, y + th + 12), label, font=mono(16), fill=(238, 232, 218))
     REVIEW.mkdir(exist_ok=True)
     out = REVIEW / "contact-sheet.png"
     sheet.save(out)
@@ -495,6 +551,8 @@ def main(argv):
     for p in cfg:
         if wanted and p["num"] not in wanted:
             continue
+        if AUTO_THEME:
+            set_theme(brand_of(p))
         missing = [s[k] for s in p["images"] for k in ("src", "mobile") if k in s and not find_photo(s[k])]
         if missing:
             print(f"post {p['num']:02d}: skipped, waiting for photos/{', photos/'.join(missing)}.(jpg|png|webp)")
