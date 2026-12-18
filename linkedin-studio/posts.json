@@ -869,6 +869,25 @@
           "type": "graphic"
         }
       ]
+    },
+    {
+      "num": 45,
+      "label_num": 0,
+      "brand": "profile",
+      "depth": 35,
+      "pillar": "FIND THE SIGNAL",
+      "headline": [
+        "You can’t tell",
+        "someone to relax."
+      ],
+      "subline": "What teaching freediving taught me about listening.",
+      "images": [
+        {
+          "type": "photo",
+          "src": "post-45",
+          "mode": "top"
+        }
+      ]
     }
   ]
 }
