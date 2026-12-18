@@ -1,11 +1,11 @@
-# Freediving Brain company page log
+# Barcelona Freedivers company page log
 
 Rhythm: Wednesday and Friday, 9:00 Barcelona (personal profile posts Tuesday and Thursday).
 Posts 03 to 06 are the 4-part team series. Shebl reshares each one from his profile with one line of his own.
 
 | # | Date | Topic | Headline | Impressions | Reactions | Comments | Follows | Notes |
 |---|------|-------|----------|---|---|---|---|-------|
-| 01 | Wed 11 Nov 2026 | WELCOME | Freediving Brain is now in Barcelona. | | | | | |
+| 01 | Wed 11 Nov 2026 | WELCOME | Barcelona Freedivers is now in Barcelona. | | | | | |
 | 02 | Fri 13 Nov 2026 | FREEDIVING 101 | One breath. No tanks. No noise. | | | | | |
 | 03 | Fri 20 Nov 2026 | FOR TEAMS · 1 OF 4 | Why fast-moving teams should freedive. | | | | | |
 | 04 | Wed 25 Nov 2026 | FOR TEAMS · 2 OF 4 | What happens in a team workshop. | | | | | |
