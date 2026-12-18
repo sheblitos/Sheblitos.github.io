@@ -896,8 +896,8 @@
       "depth": 15,
       "pillar": "FREEDIVING 101",
       "headline": [
-        "Freediving or",
-        "scuba diving?"
+        "Freediving",
+        "vs scuba diving?"
       ],
       "subline": "Tell me in the comments.",
       "images": [
@@ -907,7 +907,7 @@
           "mode": "overlay",
           "focus": [
             0.5,
-            0.2
+            0.25
           ]
         }
       ]
