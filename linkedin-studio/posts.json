@@ -829,6 +829,23 @@
         }
       ],
       "label_num": 0
+    },
+    {
+      "num": 43,
+      "label_num": 0,
+      "depth": 15,
+      "pillar": "FIND THE SIGNAL",
+      "headline": [
+        "My first",
+        "marketing job had",
+        "no dashboard."
+      ],
+      "subline": "What talking to strangers taught me about growth.",
+      "images": [
+        {
+          "type": "graphic"
+        }
+      ]
     }
   ]
 }
